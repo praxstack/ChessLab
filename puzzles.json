@@ -1210,6 +1210,7 @@
 "2024-03-14":"r5k1/1p3pbp/1p2b1p1/8/1q1rn3/1B3QBP/P2N1PP1/3R1RK1 w - - 0 1",
 "2024-03-15":"4kr2/3p3p/1p2p1n1/1N2b1B1/8/2PB1Q1P/r1qP1KP1/4R3 w - - 0 1",
 "2024-04-02":"r7/1r3pbk/6p1/pp2q2p/4p2P/PNN1Q1P1/1PP2P2/2KR3R b - - 0 1",
+"2024-04-04":"4r1bk/1pq3pB/8/6N1/7Q/P1n5/6PP/7K b - - 0 37",
 "2024-04-05":"5k1r/1bN2ppp/4Rn2/2q5/3nPQ2/8/1PP2PPP/rNKR4 w - - 0 20",
 "2024-04-13":"r2n3k/pp2R1pp/2bp4/3B1PN1/2pP4/8/P6P/6K1 w - - 0 24",
 "2024-04-24":"2rr1q2/2p3k1/ppQ2bp1/7p/P1Bp4/3P1R1P/3B2P1/7K w - - 0 1",
@@ -1435,7 +1436,8 @@
 "2026-11-27":"3r3k/1b5p/1p5B/p1b2p2/Pn3Np1/1Bq2pP1/2PrP3/4RK1R w - - 0 1",
 "2026-11-28":"6k1/ppb2p1p/1qp4Q/3p2p1/P7/1PN3nP/1BP3PK/4R3 b - - 0 27",
 "2026-11-29":"6R1/1B6/4k2p/1q6/1P5p/1K6/8/8 w - - 0 1",
-"2026-11-30":"2n1r1k1/pp1q1r1p/6pP/2PB1bB1/8/1P1p4/PQ3P2/5RK1 w - - 0 34"
+"2026-11-30":"2n1r1k1/pp1q1r1p/6pP/2PB1bB1/8/1P1p4/PQ3P2/5RK1 w - - 0 34",
+"2026-12-01":"8/8/2kp4/p4n2/2K1p3/1P2P3/1B3rr1/R1Q4R b - - 0 1"
 },
 "names":{
 "2007-05-13":"Just in Time...",
@@ -2644,6 +2646,7 @@
 "2024-03-14":"When the Central Smoke Clears",
 "2024-03-15":"Endangered Queens, Toppled King",
 "2024-04-02":"It's Not April 1st, It's a Feature!",
+"2024-04-04":"Candidate Highlight: Hikaru's Knockout",
 "2024-04-05":"Candidate Highlight: Ian's Killer Combo",
 "2024-04-13":"Checkmate Like The Boss",
 "2024-04-24":"Hello, Goodbye",
@@ -2869,7 +2872,8 @@
 "2026-11-27":"Hop, Drop and Roll",
 "2026-11-28":"Undercover Smother",
 "2026-11-29":"Unshakable Tail",
-"2026-11-30":"Magnificent Knockout \ud83e\udd73"
+"2026-11-30":"Magnificent Knockout \ud83e\udd73",
+"2026-12-01":"Nowhere to Hide"
 },
 "lichess":{
 "2026-10-28":{
@@ -3007,6 +3011,10 @@
 "2026-11-30":{
 "id":"WKgLD",
 "fen":"3rk3/1Q6/p1p1r3/P1P5/3qP3/4R1P1/4RKP1/8 b - - 0 1"
+},
+"2026-12-01":{
+"id":"hXNHy",
+"fen":"5rk1/6p1/4b2p/1p1p4/p2P1R2/2P1p1P1/P1B1RrK1/8 w - - 1 1"
 }
 }
 }
