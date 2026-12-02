@@ -715,6 +715,7 @@
 "2017-04-18":"1Q6/pp2rppk/2p5/2P3p1/6P1/5N2/1q3PP1/6K1 w - - 0 1",
 "2017-04-28":"r1b1rk2/pp6/1n4Q1/4q3/7R/8/PPP2P2/1K1R4 w - - 0 1",
 "2017-04-30":"2r3k1/5pp1/4q2p/3R4/8/4P3/2r2PPP/1Q1R2K1 w - - 0 1",
+"2017-05-07":"r1bqk2r/ppppnppp/1b6/1B2n1NQ/3pP3/8/PPP2PPP/RNB2RK1 w kq - 0 1",
 "2017-05-08":"8/2p3r1/6b1/2P1K1kp/2R5/P5B1/8/8 w - - 0 1",
 "2017-05-12":"5bk1/p5p1/n2q1pN1/1p2pP1Q/1P1p4/P1rP4/2r3B1/R4RK1 w - - 0 1",
 "2017-05-18":"r1bqr1k1/ppp2ppp/8/3np3/1b1n4/2NP1NP1/PP1BPPBP/R2QK2R w KQ - 0 1",
@@ -1437,7 +1438,8 @@
 "2026-11-28":"6k1/ppb2p1p/1qp4Q/3p2p1/P7/1PN3nP/1BP3PK/4R3 b - - 0 27",
 "2026-11-29":"6R1/1B6/4k2p/1q6/1P5p/1K6/8/8 w - - 0 1",
 "2026-11-30":"2n1r1k1/pp1q1r1p/6pP/2PB1bB1/8/1P1p4/PQ3P2/5RK1 w - - 0 34",
-"2026-12-01":"8/8/2kp4/p4n2/2K1p3/1P2P3/1B3rr1/R1Q4R b - - 0 1"
+"2026-12-01":"8/8/2kp4/p4n2/2K1p3/1P2P3/1B3rr1/R1Q4R b - - 0 1",
+"2026-12-02":"5k2/4r1pp/1bp2q2/1nNpR3/p1rP2P1/P1P2P2/PB3Q1P/5RK1 b - - 0 24"
 },
 "names":{
 "2007-05-13":"Just in Time...",
@@ -2154,6 +2156,7 @@
 "2017-04-18":"Nowhere To Hide",
 "2017-04-28":"Not One, Not Two, But Three",
 "2017-04-30":"Nakamura's Blitz Tactics",
+"2017-05-07":"Frozen Pawns",
 "2017-05-08":"One Check, Two Checks",
 "2017-05-12":"Losing Connection",
 "2017-05-18":"Multi-Purpose Functions",
@@ -2873,7 +2876,8 @@
 "2026-11-28":"Undercover Smother",
 "2026-11-29":"Unshakable Tail",
 "2026-11-30":"Magnificent Knockout \ud83e\udd73",
-"2026-12-01":"Nowhere to Hide"
+"2026-12-01":"Nowhere to Hide",
+"2026-12-02":"Lurking in the Shadows"
 },
 "lichess":{
 "2026-10-28":{
