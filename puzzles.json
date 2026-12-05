@@ -472,6 +472,7 @@
 "2013-12-03":"3r1nk1/1p1q1ppp/8/4R3/p4PQ1/P3P2P/1B4PK/8 w - - 0 1",
 "2013-12-07":"r1b2rk1/pp5p/2p2Rn1/5N2/8/1PB5/1P4P1/4R2K w - - 0 1",
 "2013-12-09":"r3r1k1/p3nqp1/5p2/1ppp1Q1R/7N/4P3/PPP2PP1/1K5R w - - 0 1",
+"2013-12-15":"r1bqrk1b/pp1np2p/2p1Q1p1/7n/2P5/2N2NP1/PP3PBP/R1B2RK1 w - - 0 1",
 "2013-12-16":"5R2/1pp3pk/p1np3p/6nP/8/1BNP4/PPP4K/8 w - - 0 1",
 "2013-12-18":"1k4r1/pP3p2/1qP1p3/1pQ4n/3P1bpr/8/5PBp/R1B1R2K w - - 0 1",
 "2013-12-28":"br1q4/3r1pbk/1pn3pp/2pnp2P/2N5/1QPP2P1/1P3PB1/R1B1RNK1 w - - 0 1",
@@ -917,6 +918,7 @@
 "2019-12-02":"4k3/3p4/3PP3/p6p/5Rp1/r5P1/2P2K2/8 w - - 0 1",
 "2019-12-03":"2kr1b1r/p1p2ppp/2p1b1n1/3q4/8/2PB4/PP2QPPP/RNB2RK1 w - - 0 12",
 "2019-12-13":"2k1rr2/pp4Q1/2B3p1/6B1/2q5/8/P5P1/3R2K1 b - - 0 1",
+"2019-12-18":"r3kb2/pppq3p/2n2pb1/1B1p4/3Pp2Q/1NP1B3/PP3PrP/R3K2R b KQq - 0 1",
 "2019-12-23":"rnb3kr/ppp4p/3b3B/3Pp2n/2BP4/4KRp1/PPP3q1/RN1Q4 w - - 0 18",
 "2020-01-02":"6k1/p4p1p/2b1pBp1/2qP4/P1n4P/2P3P1/1r2QPB1/3R2K1 w - - 1 26",
 "2020-01-10":"8/1p1r2kp/pq1rbpp1/4p3/4P3/2PB3P/PP2QPP1/R2R2K1 b - - 0 1",
@@ -1448,7 +1450,8 @@
 "2026-12-01":"8/8/2kp4/p4n2/2K1p3/1P2P3/1B3rr1/R1Q4R b - - 0 1",
 "2026-12-02":"5k2/4r1pp/1bp2q2/1nNpR3/p1rP2P1/P1P2P2/PB3Q1P/5RK1 b - - 0 24",
 "2026-12-03":"4r1k1/1R3pp1/1p2rb1p/1P1q4/3p1PP1/3P1QBP/P1N3K1/1R6 b - - 0 1",
-"2026-12-04":"k7/p7/NpP5/1P4rp/3N2p1/6P1/5PK1/r7 w - - 0 1"
+"2026-12-04":"k7/p7/NpP5/1P4rp/3N2p1/6P1/5PK1/r7 w - - 0 1",
+"2026-12-05":"6k1/p4ppp/1pr3b1/4P3/P2P4/BNb4P/5PP1/1R4K1 w - - 2 37"
 },
 "names":{
 "2007-05-13":"Just in Time...",
@@ -1922,6 +1925,7 @@
 "2013-12-03":"Forward Thinking",
 "2013-12-07":"1001 Brilliant ways to Checkmate by Reinfeld, #404",
 "2013-12-09":"Mate in 3",
+"2013-12-15":"Mate in 3",
 "2013-12-16":"From Both Sides",
 "2013-12-18":"Logical Follow Through",
 "2013-12-28":"Pachman - Bronstein, Moscow-Prague match 1946",
@@ -2367,6 +2371,7 @@
 "2019-12-02":"Don't Pass Me By",
 "2019-12-03":"Is That So?",
 "2019-12-13":"Kingpin",
+"2019-12-18":"Running on Empty",
 "2019-12-23":"Fog Lifter",
 "2020-01-02":"Resolution Realized",
 "2020-01-10":"Walk the Line",
@@ -2895,7 +2900,8 @@
 "2026-12-01":"Nowhere to Hide",
 "2026-12-02":"Lurking in the Shadows",
 "2026-12-03":"Poof!",
-"2026-12-04":"Cook the Rooks \ud83d\udd25"
+"2026-12-04":"Cook the Rooks \ud83d\udd25",
+"2026-12-05":"Pin and Spin"
 },
 "lichess":{
 "2026-10-28":{
