@@ -161,6 +161,7 @@
 "2009-06-20":"3r3k/7p/1P5p/B1P2B2/1P2pKP1/3q3P/1b1N1P2/N2R1R2 b - - 0 1",
 "2009-06-24":"6k1/1bq2Rp1/r3p2p/2p1N2Q/2P5/1P2P3/1r5P/1B3K2 w - - 0 1",
 "2009-07-08":"4q1k1/p1p3r1/1r3ppQ/4n3/4P3/2N3p1/PP4P1/2KR3R w - - 0 1",
+"2009-07-09":"4k3/5p1p/1p5P/6P1/P7/8/8/4K3 w - - 0 1",
 "2009-07-11":"2N5/8/8/8/6p1/6K1/5P2/2N4k w - - 0 1",
 "2009-07-13":"3k4/8/3K4/3P1Q2/8/2q2P2/8/8 b - - 0 1",
 "2009-07-17":"3rkb2/pp3prp/1q2p2p/1b1pN2Q/3P4/2N5/PP3PPP/R3R1K1 w - - 0 15",
@@ -1094,6 +1095,7 @@
 "2022-05-17":"6k1/1p3p2/p2prPq1/8/7p/2Q5/PP3RP1/6K1 w - - 0 66",
 "2022-05-26":"8/2p2R2/3p1R1p/2p3qk/P1P1r2b/1P4P1/4r2P/3Q2K1 w - - 0 1",
 "2022-05-29":"bk6/pnp1K3/8/1P1N4/8/8/q4B2/5Q2 w - - 0 1",
+"2022-06-05":"2r2RN1/4n3/6p1/2p3k1/8/6P1/5PK1/8 w - - 0 1",
 "2022-06-07":"4rrk1/ppp2pbp/3q2pn/5bB1/2Bp4/1QPP1N2/PP4PP/4RRK1 w - - 6 17",
 "2022-06-08":"r3k2r/p1pp1pb1/b1p3pp/3nP1B1/2P1N3/8/PP1K1PPP/R4B1R w kq - 0 14",
 "2022-06-10":"2rr2k1/pp2qppp/4b3/2p5/3n4/P3RNPB/1P3P1P/2R1Q1K1 w - - 0 1",
@@ -1609,6 +1611,7 @@
 "2009-06-20":"Precise Mate in 8",
 "2009-06-24":"Mate in 3",
 "2009-07-08":"Preparing Tactics",
+"2009-07-09":"Endgame Finesse",
 "2009-07-11":"Ideal Mate",
 "2009-07-13":"Finishing With Checkmate",
 "2009-07-17":"Grandmaster Attack",
@@ -2541,6 +2544,7 @@
 "2022-05-17":"The Launch of the Green Pawn",
 "2022-05-26":"Traffic Jam",
 "2022-05-29":"Ernest Study",
+"2022-06-05":"Of Mouseslips and Men",
 "2022-06-07":"Euwe Revisited",
 "2022-06-08":"Happy Birthday to Yu",
 "2022-06-10":"Resolute Play",
@@ -3037,6 +3041,10 @@
 "2026-12-04":{
 "id":"zDvJF",
 "fen":"4rk2/pp3pbP/3p4/2pP2Q1/2qp1P2/8/1P4P1/5RK1 w - - 1 1"
+},
+"2026-12-05":{
+"id":"HEZam",
+"fen":"3rkb1r/pB2pppp/8/4n3/3q4/2N2Q1P/PPP3P1/R3KR2 w Qk - 1 1"
 }
 }
 }
