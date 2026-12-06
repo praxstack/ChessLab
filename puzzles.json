@@ -321,6 +321,7 @@
 "2011-10-03":"4rr1k/1p4p1/p6p/8/2q1p3/6PQ/PB3P1K/R4R2 w KQkq - 0 1",
 "2011-10-06":"2k4r/2P4P/3P3R/3K4/8/8/8/8 w k - 0 1",
 "2011-10-08":"rnb2rk1/1pb2ppp/p1q1p3/2Pp4/1R5B/4PN2/1QP1BPPP/5RK1 w q - 0 1",
+"2011-10-12":"Nqk1r2r/1p4pp/1QNb1n2/1B1p1b2/2p2B2/8/PP3PPP/n3R1K1 w k - 0 1",
 "2011-10-19":"r4nk1/pp1b2pp/4p3/3pn1N1/3q4/P2B1Q2/6PP/R4R1K w - - 0 1",
 "2011-11-02":"3r3r/pp2kpp1/2p4p/1nR1p3/1Q1qP1B1/1P1P4/P4PPP/2R3K1 w - - 0 1",
 "2011-11-05":"5r2/p4pk1/1p2R3/2rB2bP/4Q3/8/PPPq2p1/1K3R2 w - - 0 1",
@@ -537,6 +538,7 @@
 "2014-11-11":"r4kr1/1b2R1n1/pq4p1/4Q3/1p4P1/5P2/PPP4P/1K2R3 w - - 0 1",
 "2014-11-12":"8/7p/5pk1/3n2pq/3N1nR1/1P3P2/P6P/4QK2 w - - 0 1",
 "2014-11-13":"4r1k1/p2Q1ppp/8/6q1/7r/3Pp3/PPP2PPP/RNB1R1K1 b - - 0 1",
+"2014-11-15":"4k2r/pp2pp1p/1n4pQ/1N2qb2/8/1B3P2/PPP2P1P/3R2K1 w k - 0 1",
 "2014-11-16":"2bq1k1r/r5pp/p2b1Pn1/1p1Q4/3P4/1B6/PP3PPP/2R1R1K1 w - - 0 1",
 "2014-11-17":"8/2k2r2/pp6/2p1R1Np/6pn/8/Pr4B1/3R3K w - - 0 1",
 "2014-11-19":"2rn4/1r4Q1/3kpNp1/1p1p4/p1nP4/P1q3P1/4RP1P/4R1K1 w - - 0 1",
@@ -1775,6 +1777,7 @@
 "2011-10-03":"Mate in 2",
 "2011-10-06":"Converting in Efficient Manner",
 "2011-10-08":"Mate in 8",
+"2011-10-12":"Mate in 3",
 "2011-10-19":"Spielmann-Mentjik Margate 1938",
 "2011-11-02":"Mate in 4",
 "2011-11-05":"Mate in 6",
@@ -1991,6 +1994,7 @@
 "2014-11-11":"Mate in 2",
 "2014-11-12":"M.Adams vs Eric Lobron, Brussels, 1992",
 "2014-11-13":"Clearance Meets Interference",
+"2014-11-15":"Decoy",
 "2014-11-16":"Mate in 3",
 "2014-11-17":"M.Adams vs Jeroen Piket, Wijk aan Zee, 1993",
 "2014-11-19":"Mate in 4",
@@ -3053,6 +3057,10 @@
 "2026-12-05":{
 "id":"HEZam",
 "fen":"3rkb1r/pB2pppp/8/4n3/3q4/2N2Q1P/PPP3P1/R3KR2 w Qk - 1 1"
+},
+"2026-12-06":{
+"id":"6MJFJ",
+"fen":"8/3k2p1/pK2pp1p/4P3/2P5/p7/P5PP/8 w - - 0 1"
 }
 }
 }
