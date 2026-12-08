@@ -214,6 +214,7 @@
 "2010-02-12":"8/8/8/2p2k2/3p4/1K1P4/3P2P1/b7 b - - 0 1",
 "2010-02-20":"5b2/5rQ1/6K1/4p3/2b1rBk1/4pR2/6P1/8 w - - 0 1",
 "2010-02-27":"6kn/5pN1/5PpK/8/8/B7/8/8 w KQkq - 0 1",
+"2010-03-04":"2kr1b1r/1p2pppp/pqn2nb1/1Bp5/Q3PBP1/N1P2N1P/PP3P2/R3R1K1 w - - 0 1",
 "2010-03-05":"5k2/1R6/5pp1/8/3pP2q/pPbB1P2/P4P1r/1K4Q1 w - - 0 1",
 "2010-03-07":"8/8/5k2/5n2/6K1/8/6Q1/8 b - - 0 1",
 "2010-03-09":"2r4r/4k1p1/pp1Npp2/2n2P1p/1P4n1/Qq6/6PP/3R1RBK w - - 0 1",
@@ -1678,6 +1679,7 @@
 "2010-02-12":"Endgame Creativity",
 "2010-02-20":"E. Pogosjants, 1970",
 "2010-02-27":"Mate in 8",
+"2010-03-04":"Thematic Piece Cooperation",
 "2010-03-05":"Seeing Through",
 "2010-03-07":"Saved at the Last Minute",
 "2010-03-09":"Removing the Guard",
@@ -3081,6 +3083,10 @@
 "2026-12-07":{
 "id":"DWjND",
 "fen":"rn2k2r/ppp2ppp/3bpn2/q7/3N2b1/2NP4/PPPBBPPP/R2Q1RK1 b kq - 1 1"
+},
+"2026-12-08":{
+"id":"V2uuI",
+"fen":"r3Rr1k/ppp2Ppp/5b2/8/2b5/8/PPP3PP/4R1K1 w - - 0 1"
 }
 }
 }
