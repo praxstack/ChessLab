@@ -465,6 +465,7 @@
 "2013-09-22":"r1b2rk1/p5p1/P3p2p/2pnN1N1/qb1p3Q/3B2P1/1PP2P1P/5RK1 w - - 0 1",
 "2013-09-29":"8/3N1kp1/8/5PPK/4R2P/1p6/8/1r6 w - - 0 1",
 "2013-10-01":"3r3k/ppp3bp/6p1/7q/2BnQ3/1PB4P/P7/1K2RR2 w - - 0 1",
+"2013-10-06":"r6k/1p1Q1Rb1/1q5p/6r1/2PpB3/1p1P2P1/P1N4P/5RK1 w - - 0 1",
 "2013-10-20":"6k1/1p1bq1b1/p3p1QB/4PrN1/P2p4/1n6/1P4PP/3R2K1 w - - 0 1",
 "2013-10-28":"5R2/p1pk2p1/2p3p1/8/2p1N2r/7P/Pb4K1/4R3 w - - 0 1",
 "2013-10-29":"8/ppRPb1pp/n3kp2/8/4P3/5rB1/PP5P/1K1R4 w - - 0 1",
@@ -920,6 +921,7 @@
 "2019-11-06":"2r2r2/1p4kp/5bp1/p2B4/nn2Pp2/3q1PN1/1P5Q/K5R1 w - - 0 2",
 "2019-11-09":"6b1/8/3B3k/5K2/8/7p/2B5/8 w - - 0 2",
 "2019-11-10":"8/8/5p2/3k1K1p/7P/1b3P2/p7/2R5 b - - 0 1",
+"2019-11-12":"r4rk1/p2p2pp/3p4/1P1bpP2/6Q1/4P3/PP1qBKPP/R6R w - - 0 1",
 "2019-11-13":"r2qr1k1/ppp1bpp1/7p/4B3/3P2b1/2PBn3/PPQN2PP/3R1RK1 w - - 0 1",
 "2019-11-15":"r6k/2p1R1pb/pp1p1p1p/1P1P4/P1P5/2B1Q1P1/2q2P1P/6K1 w - - 0 27",
 "2019-11-24":"1r2kb1r/4nRpp/1N2p3/8/p3P3/3P4/PPP3PP/5RK1 w - - 0 1",
@@ -1463,7 +1465,8 @@
 "2026-12-04":"k7/p7/NpP5/1P4rp/3N2p1/6P1/5PK1/r7 w - - 0 1",
 "2026-12-05":"6k1/p4ppp/1pr3b1/4P3/P2P4/BNb4P/5PP1/1R4K1 w - - 2 37",
 "2026-12-06":"8/7N/4p3/3q1k1P/2Np1p2/8/2P1P1P1/5K2 w - - 0 1",
-"2026-12-07":"8/p4pp1/1p1k2b1/4n1P1/P2K4/5P2/BP1B4/8 w - - 0 1"
+"2026-12-07":"8/p4pp1/1p1k2b1/4n1P1/P2K4/5P2/BP1B4/8 w - - 0 1",
+"2026-12-08":"r2qr3/1b3ppk/p1p2b1p/Pn2p3/2B1P2P/2N2PQ1/2PB2RP/4R1K1 b - - 0 15"
 },
 "names":{
 "2007-05-13":"Just in Time...",
@@ -1930,6 +1933,7 @@
 "2013-09-22":"Mate in 2",
 "2013-09-29":"Mate in 2",
 "2013-10-01":"Mate in 4",
+"2013-10-06":"Clearing the Ranks",
 "2013-10-20":"Mate in 2",
 "2013-10-28":"Mate in 3",
 "2013-10-29":"Distract and Destroy",
@@ -2385,6 +2389,7 @@
 "2019-11-06":"Sink or Swim",
 "2019-11-09":"King's Counsels",
 "2019-11-10":"Finding Your Path",
+"2019-11-12":"Flipping a Coin",
 "2019-11-13":"No Half Measures",
 "2019-11-15":"Don't Stop Me Now",
 "2019-11-24":"Disappearing Act",
@@ -2925,7 +2930,8 @@
 "2026-12-04":"Cook the Rooks \ud83d\udd25",
 "2026-12-05":"Pin and Spin",
 "2026-12-06":"Clowning En Passant \ud83e\udd21",
-"2026-12-07":"Unfriended"
+"2026-12-07":"Unfriended",
+"2026-12-08":"No Strings Attached"
 },
 "lichess":{
 "2026-10-28":{
