@@ -1198,6 +1198,7 @@
 "2023-09-26":"r1bqkr2/2pp2pQ/pp4n1/4N3/1bB1P3/1PN5/PBP3PP/2KR4 b q - 0 1",
 "2023-10-07":"2q3kr/1b4p1/p4R1p/8/8/1p2Q2P/1PrR2P1/7K w - - 0 1",
 "2023-10-10":"2r1kb1r/p2n1p1p/1p1Q2p1/q1nNP3/8/5N2/PPP3PP/1K1RR3 w - - 0 19",
+"2023-10-20":"3r1qk1/1p1r1p2/pnb1pBp1/4P2p/1PP5/3B3R/P3QPPP/6K1 w - - 0 1",
 "2023-10-21":"2bq1rk1/5pbp/p4np1/3Q4/Br1B4/5N2/P4PPP/2RR2K1 w - - 0 1",
 "2023-10-25":"r2r2k1/5pB1/2pq3p/p3pP1p/8/P4Q2/1bP2P1P/1R2R2K b - - 0 1",
 "2023-10-28":"1QK3kq/6p1/8/6B1/8/8/8/8 w - - 0 1",
@@ -2665,6 +2666,7 @@
 "2023-09-26":"No Strings Attached?",
 "2023-10-07":"Major Risk, Major Gain",
 "2023-10-10":"The Birthday Boy's Checkmate Bash",
+"2023-10-20":"Dismantling the Castle Gates",
 "2023-10-21":"Piecemeal Exchanges",
 "2023-10-25":"Clearing the Air",
 "2023-10-28":"World Zugzwang Tour",
@@ -3093,6 +3095,10 @@
 "2026-12-08":{
 "id":"V2uuI",
 "fen":"r3Rr1k/ppp2Ppp/5b2/8/2b5/8/PPP3PP/4R1K1 w - - 0 1"
+},
+"2026-12-09":{
+"id":"RraDC",
+"fen":"5r1k/p5p1/2p2b1p/8/2Q5/1P4PP/P1RB1qPK/8 b - - 0 1"
 }
 }
 }
