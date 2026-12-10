@@ -507,6 +507,7 @@
 "2014-05-17":"4kbr1/1rp1n2p/p1q1P3/B4pp1/N3p3/4P3/PPQ2P2/2KR2R1 w - - 0 1",
 "2014-05-22":"6k1/p4p2/2Q3pp/3Br3/Pq6/4P1P1/7P/4R1K1 w - - 0 1",
 "2014-05-28":"b1q1r1k1/2pn1Nbp/nr1p2p1/4p3/3PBB2/1Q2P3/PP3PPP/R4RK1 w - - 0 1",
+"2014-06-01":"5bk1/3R1N1p/6p1/2p5/3pPq2/1r1P4/Q4PPP/2r1R1K1 w - - 0 1",
 "2014-06-08":"r3r3/pbq3kp/1pp2pp1/2n1p3/2P1P3/1PN1QN1P/P2R1PP1/3R2K1 w - - 0 1",
 "2014-06-09":"r5rk/pp3n1p/4b3/3q1pp1/3P4/PP1Q1N1P/1B5K/4RR2 w - - 0 1",
 "2014-06-12":"r1b1r1k1/p4pBp/1p1qpPpQ/2pp4/4PR2/2NPb3/PPP3KP/R7 w - - 0 1",
@@ -1236,6 +1237,7 @@
 "2024-04-02":"r7/1r3pbk/6p1/pp2q2p/4p2P/PNN1Q1P1/1PP2P2/2KR3R b - - 0 1",
 "2024-04-04":"4r1bk/1pq3pB/8/6N1/7Q/P1n5/6PP/7K b - - 0 37",
 "2024-04-05":"5k1r/1bN2ppp/4Rn2/2q5/3nPQ2/8/1PP2PPP/rNKR4 w - - 0 20",
+"2024-04-09":"r4rk1/5ppp/8/2np2P1/3R3P/2B1qP2/pP6/K2QR3 b - - 0 30",
 "2024-04-13":"r2n3k/pp2R1pp/2bp4/3B1PN1/2pP4/8/P6P/6K1 w - - 0 24",
 "2024-04-24":"2rr1q2/2p3k1/ppQ2bp1/7p/P1Bp4/3P1R1P/3B2P1/7K w - - 0 1",
 "2024-04-28":"7r/pq2nrk1/1p1R2p1/3pPp2/5Q2/7R/PP3P1P/6K1 w - - 0 1",
@@ -1471,7 +1473,8 @@
 "2026-12-06":"8/7N/4p3/3q1k1P/2Np1p2/8/2P1P1P1/5K2 w - - 0 1",
 "2026-12-07":"8/p4pp1/1p1k2b1/4n1P1/P2K4/5P2/BP1B4/8 w - - 0 1",
 "2026-12-08":"r2qr3/1b3ppk/p1p2b1p/Pn2p3/2B1P2P/2N2PQ1/2PB2RP/4R1K1 b - - 0 15",
-"2026-12-09":"4q2b/7k/2r1p1np/p2pP3/1p1P2Qp/1P1BPR1P/6PK/8 w - - 0 27"
+"2026-12-09":"4q2b/7k/2r1p1np/p2pP3/1p1P2Qp/1P1BPR1P/6PK/8 w - - 0 27",
+"2026-12-10":"1r3rk1/5pb1/bq1p2p1/n1pP2Np/4QP1P/1P4P1/P5B1/1R1NR1K1 b - - 0 1"
 },
 "names":{
 "2007-05-13":"Just in Time...",
@@ -1980,6 +1983,7 @@
 "2014-05-17":"The Long Journey",
 "2014-05-22":"Inch By Inch",
 "2014-05-28":"The Old Trick",
+"2014-06-01":"White To Win",
 "2014-06-08":"No Place To Go",
 "2014-06-09":"Capablanca- Corzo; 11th Match Game, Havana 1901",
 "2014-06-12":"Mate in 4",
@@ -2706,6 +2710,7 @@
 "2024-04-02":"It's Not April 1st, It's a Feature!",
 "2024-04-04":"Candidate Highlight: Hikaru's Knockout",
 "2024-04-05":"Candidate Highlight: Ian's Killer Combo",
+"2024-04-09":"Candidate Highlight: Fabi's Fireworks",
 "2024-04-13":"Checkmate Like The Boss",
 "2024-04-24":"Hello, Goodbye",
 "2024-04-28":"Small Lift, Bik Action!",
@@ -2941,7 +2946,8 @@
 "2026-12-06":"Clowning En Passant \ud83e\udd21",
 "2026-12-07":"Unfriended",
 "2026-12-08":"No Strings Attached",
-"2026-12-09":"Hikaru's Regal Heist \ud83e\udd73"
+"2026-12-09":"Hikaru's Regal Heist \ud83e\udd73",
+"2026-12-10":"Caught in the Spotlight"
 },
 "lichess":{
 "2026-10-28":{
@@ -3107,6 +3113,10 @@
 "2026-12-09":{
 "id":"RraDC",
 "fen":"5r1k/p5p1/2p2b1p/8/2Q5/1P4PP/P1RB1qPK/8 b - - 0 1"
+},
+"2026-12-10":{
+"id":"OzLhC",
+"fen":"r1b2rk1/1p2np1p/p3p1p1/3pn3/3q4/P1N5/1PB1QPPP/R1B2RK1 w - - 0 1"
 }
 }
 }
