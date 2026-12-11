@@ -420,6 +420,7 @@
 "2013-03-11":"4Q3/pppr3p/5k1q/8/4P3/P3PK1P/1P1r4/R5R1 w - - 0 1",
 "2013-03-14":"2k4r/1p1r1ppp/pq2pn2/2p5/Q1PP4/5R2/PP2NPPP/2KR4 w - - 0 1",
 "2013-03-21":"4rq1r/pkb1n2p/2p3p1/3ppb2/Q7/1N2BN2/PP3PPP/2R1R1K1 w - - 0 1",
+"2013-03-22":"6rr/p1BQ2p1/k1p5/3p4/qbPP3p/1p1P1P2/1P6/1NK3R1 w - - 0 1",
 "2013-03-24":"8/p3P1R1/1p3k2/2p2P2/2PpK3/1P6/1r6/8 w - - 0 1",
 "2013-04-12":"r4r1k/1bpq1p1n/p1np4/1p1Bb1BQ/P7/6R1/1P3PPP/1N2R1K1 w - - 0 1",
 "2013-04-13":"r1b2rk1/1p3pp1/p1nR3p/4n2q/1PB1NQ1B/8/6PP/5RK1 w - - 0 1",
@@ -515,6 +516,7 @@
 "2014-07-01":"3R2nr/2BR3p/4kpp1/2p5/4PP2/8/6PP/6K1 w - - 0 1",
 "2014-07-08":"r1r4k/1pqp2pp/p1p5/3Q2N1/8/8/PPP2PPP/R3R1K1 w - - 0 1",
 "2014-07-09":"1k1r3r/ppq2pp1/1Np1p2p/2Pn3P/3P2n1/QR4N1/PP3PP1/1K5R w - - 0 1",
+"2014-07-11":"r3r1k1/p4p1p/5Bp1/2q5/8/8/PP1Q4/KR1R4 w - - 0 1",
 "2014-07-12":"5r2/8/3r1q2/2p1k1p1/2P1p1P1/8/4R3/2Q1K3 w - - 0 1",
 "2014-07-13":"2r2q1k/ppQ3Rp/2p2p2/5N2/3P4/8/P5PP/6K1 w - - 0 1",
 "2014-07-14":"8/pp4Qp/5p2/2Pp3k/7P/8/P1q5/6RK w - - 0 1",
@@ -1896,6 +1898,7 @@
 "2013-03-11":"Soldier After Soldier",
 "2013-03-14":"Sweet Little Combo",
 "2013-03-21":"Infiltration",
+"2013-03-22":"Trick After Trick",
 "2013-03-24":"Mate in 1",
 "2013-04-12":"Mate in 4",
 "2013-04-13":"Punch After Punch",
@@ -1991,6 +1994,7 @@
 "2014-07-01":"Mate in 2",
 "2014-07-08":"Mate in 3",
 "2014-07-09":"Corner Pocket",
+"2014-07-11":"All For The Win",
 "2014-07-12":"Joseph Dollinger, Schach-Endspiele, 1806",
 "2014-07-13":"Mate in 3",
 "2014-07-14":"Mate in 2",
@@ -3117,6 +3121,10 @@
 "2026-12-10":{
 "id":"OzLhC",
 "fen":"r1b2rk1/1p2np1p/p3p1p1/3pn3/3q4/P1N5/1PB1QPPP/R1B2RK1 w - - 0 1"
+},
+"2026-12-11":{
+"id":"lagr7",
+"fen":"r4rk1/pp1q1ppp/2n5/2p3N1/3p1P2/3P2Pb/PPPBBK1P/R2Q4 w - - 1 1"
 }
 }
 }
