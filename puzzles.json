@@ -223,6 +223,7 @@
 "2010-03-31":"8/5n2/8/p7/k7/B7/1KP1B1n1/8 w - - 0 1",
 "2010-04-02":"4K3/4N3/4k3/5R2/4N3/5Pb1/6P1/8 w - - 0 1",
 "2010-04-04":"5k2/6p1/4N1R1/5p2/2K5/2P3P1/3r1r2/8 b - - 0 1",
+"2010-04-05":"r1r3k1/p3ppbp/1n4p1/3P4/qp2PP2/1Q2B2P/1P3P2/1KNR1B1R b - - 0 1",
 "2010-04-09":"2k2b2/p1p1p3/P1Pp1N2/7p/2Q5/5pPq/4pP2/1R3nK1 w - - 0 1",
 "2010-04-14":"5rk1/6pp/4R3/2p1Pr2/8/1P6/1P1R2KP/8 b - - 0 1",
 "2010-04-24":"r1b4k/ppp2Bb1/6Pp/3pP3/1qnP1p1Q/8/PPP5/K2R3R w - - 0 1",
@@ -933,6 +934,7 @@
 "2019-11-27":"6k1/1p3pp1/2p2n1p/2R4q/8/5r2/PPP1QP1P/1K4R1 b - - 0 1",
 "2019-12-02":"4k3/3p4/3PP3/p6p/5Rp1/r5P1/2P2K2/8 w - - 0 1",
 "2019-12-03":"2kr1b1r/p1p2ppp/2p1b1n1/3q4/8/2PB4/PP2QPPP/RNB2RK1 w - - 0 12",
+"2019-12-10":"8/4n3/6p1/2r1k3/PR5P/1PN2P1P/2Kpp3/8 w - - 0 45",
 "2019-12-13":"2k1rr2/pp4Q1/2B3p1/6B1/2q5/8/P5P1/3R2K1 b - - 0 1",
 "2019-12-18":"r3kb2/pppq3p/2n2pb1/1B1p4/3Pp2Q/1NP1B3/PP3PrP/R3K2R b KQq - 0 1",
 "2019-12-23":"rnb3kr/ppp4p/3b3B/3Pp2n/2BP4/4KRp1/PPP3q1/RN1Q4 w - - 0 18",
@@ -1476,7 +1478,8 @@
 "2026-12-07":"8/p4pp1/1p1k2b1/4n1P1/P2K4/5P2/BP1B4/8 w - - 0 1",
 "2026-12-08":"r2qr3/1b3ppk/p1p2b1p/Pn2p3/2B1P2P/2N2PQ1/2PB2RP/4R1K1 b - - 0 15",
 "2026-12-09":"4q2b/7k/2r1p1np/p2pP3/1p1P2Qp/1P1BPR1P/6PK/8 w - - 0 27",
-"2026-12-10":"1r3rk1/5pb1/bq1p2p1/n1pP2Np/4QP1P/1P4P1/P5B1/1R1NR1K1 b - - 0 1"
+"2026-12-10":"1r3rk1/5pb1/bq1p2p1/n1pP2Np/4QP1P/1P4P1/P5B1/1R1NR1K1 b - - 0 1",
+"2026-12-11":"3k4/5pb1/2P5/pN5P/1p6/1P3p2/1P6/3K4 w - - 0 1"
 },
 "names":{
 "2007-05-13":"Just in Time...",
@@ -1701,6 +1704,7 @@
 "2010-03-31":"Endgames, Tactics, and Mates",
 "2010-04-02":"Mate in 3",
 "2010-04-04":"Endgame Fundamentals",
+"2010-04-05":"Destroying Defense",
 "2010-04-09":"Innovative Idea",
 "2010-04-14":"Side Control",
 "2010-04-24":"Mate in 7",
@@ -2411,6 +2415,7 @@
 "2019-11-27":"Imagined Barriers",
 "2019-12-02":"Don't Pass Me By",
 "2019-12-03":"Is That So?",
+"2019-12-10":"The Eleventh Hour",
 "2019-12-13":"Kingpin",
 "2019-12-18":"Running on Empty",
 "2019-12-23":"Fog Lifter",
@@ -2951,7 +2956,8 @@
 "2026-12-07":"Unfriended",
 "2026-12-08":"No Strings Attached",
 "2026-12-09":"Hikaru's Regal Heist \ud83e\udd73",
-"2026-12-10":"Caught in the Spotlight"
+"2026-12-10":"Caught in the Spotlight",
+"2026-12-11":"Royal Ankle Breaker"
 },
 "lichess":{
 "2026-10-28":{
