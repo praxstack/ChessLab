@@ -813,6 +813,7 @@
 "2018-03-27":"2rk3r/pQp3pp/8/5p2/1B6/3qP3/P5PP/4R1K1 w k - 0 1",
 "2018-04-10":"r5k1/1nqB1pp1/7p/8/2PB1P2/2Q3P1/4RK1P/r7 w - - 0 1",
 "2018-04-14":"8/8/4p3/R2p1p2/2bP1P2/2k1K3/1pp5/2B5 w - - 0 1",
+"2018-04-17":"8/p5p1/7p/6k1/6P1/3R2KP/Pr6/8 w - - 0 1",
 "2018-04-20":"8/2k5/3r2p1/1p1PKp1p/1PbR1P1P/2N3P1/8/8 w - - 0 1",
 "2018-05-09":"3r4/p1kq2p1/2n2p2/1QP3p1/2Pp4/P5P1/5PBP/4R1K1 w - - 0 1",
 "2018-05-24":"5rk1/r1q2p1p/2b1pQ2/p1Pp1p2/1R6/3BP3/P4PPP/1R4K1 w - - 0 1",
@@ -984,6 +985,7 @@
 "2020-07-31":"1n2rr2/pqp2k2/bp2pp1p/4n3/2P5/1P1B2NP/P1Q2KP1/2R1R3 w - - 0 1",
 "2020-08-11":"4r3/pp1nr3/2p4p/4p1b1/4kPP1/1PBN4/P1P1K3/3R4 w - - 0 30",
 "2020-08-13":"8/p1Rb2kp/6p1/2b2r2/5BK1/5P2/PP4PP/2R5 b - - 1 1",
+"2020-08-15":"r1r3k1/pQ3pbp/5np1/2p1p3/4N3/3P1BP1/PP2PPKP/R1Bq4 w - - 0 1",
 "2020-08-17":"8/1p1k4/p1pPn1p1/P1P5/1BP2P2/6Rr/4pK2/8 b - - 0 1",
 "2020-08-24":"rnbk1b1r/1p2p3/p2p1qpp/1BpP1p2/5N1P/2N1P3/PPPQ1PP1/2KR3R w - - 0 1",
 "2020-08-26":"1rb3k1/5pp1/5q1p/prNp4/1P6/2P1R1Q1/5PPP/R5K1 w - - 0 1",
@@ -1479,7 +1481,8 @@
 "2026-12-08":"r2qr3/1b3ppk/p1p2b1p/Pn2p3/2B1P2P/2N2PQ1/2PB2RP/4R1K1 b - - 0 15",
 "2026-12-09":"4q2b/7k/2r1p1np/p2pP3/1p1P2Qp/1P1BPR1P/6PK/8 w - - 0 27",
 "2026-12-10":"1r3rk1/5pb1/bq1p2p1/n1pP2Np/4QP1P/1P4P1/P5B1/1R1NR1K1 b - - 0 1",
-"2026-12-11":"3k4/5pb1/2P5/pN5P/1p6/1P3p2/1P6/3K4 w - - 0 1"
+"2026-12-11":"3k4/5pb1/2P5/pN5P/1p6/1P3p2/1P6/3K4 w - - 0 1",
+"2026-12-12":"5r2/p4b2/nbp4p/5Bpk/1R6/B3P1P1/P4K2/8 w - - 0 1"
 },
 "names":{
 "2007-05-13":"Just in Time...",
@@ -2294,6 +2297,7 @@
 "2018-03-27":"Morphy - NN, 1866",
 "2018-04-10":"Hidden  Threats",
 "2018-04-14":"Evgeny Libek, 2007",
+"2018-04-17":"One Powerful Move",
 "2018-04-20":"Finesse With The Knight",
 "2018-05-09":"Open Scope",
 "2018-05-24":"Hort-Portisch, Madrid 1973",
@@ -2465,6 +2469,7 @@
 "2020-07-31":"Crossing the Line",
 "2020-08-11":"Oll You Need is Smyslov",
 "2020-08-13":"Showtime",
+"2020-08-15":"Trailblazer",
 "2020-08-17":"Spring In Your Step",
 "2020-08-24":"Pawn Lamentations",
 "2020-08-26":"Stretching the Fabric",
@@ -2957,7 +2962,8 @@
 "2026-12-08":"No Strings Attached",
 "2026-12-09":"Hikaru's Regal Heist \ud83e\udd73",
 "2026-12-10":"Caught in the Spotlight",
-"2026-12-11":"Royal Ankle Breaker"
+"2026-12-11":"Royal Ankle Breaker",
+"2026-12-12":"Smoke Out"
 },
 "lichess":{
 "2026-10-28":{
@@ -3131,6 +3137,10 @@
 "2026-12-11":{
 "id":"lagr7",
 "fen":"r4rk1/pp1q1ppp/2n5/2p3N1/3p1P2/3P2Pb/PPPBBK1P/R2Q4 w - - 1 1"
+},
+"2026-12-12":{
+"id":"ZV6wD",
+"fen":"r5k1/3Q1pPp/8/1pB3n1/3n4/3PP3/3N1P2/q2BK2R b K - 0 1"
 }
 }
 }
