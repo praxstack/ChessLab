@@ -465,6 +465,7 @@
 "2013-09-14":"7k/6pp/8/4Q3/4P3/q4r2/5bPP/3R3K w - - 0 1",
 "2013-09-21":"3rr1k1/1p3pbp/2p3p1/4qbP1/1nP1NR1B/pP2R2P/P3Q3/5B1K w - - 0 1",
 "2013-09-22":"r1b2rk1/p5p1/P3p2p/2pnN1N1/qb1p3Q/3B2P1/1PP2P1P/5RK1 w - - 0 1",
+"2013-09-27":"r1bn1k1r/ppp2ppp/1b1p3n/2qNp1N1/2B1P2Q/2PP4/PP4PP/R1BK1R2 w Qkq - 0 1",
 "2013-09-29":"8/3N1kp1/8/5PPK/4R2P/1p6/8/1r6 w - - 0 1",
 "2013-10-01":"3r3k/ppp3bp/6p1/7q/2BnQ3/1PB4P/P7/1K2RR2 w - - 0 1",
 "2013-10-06":"r6k/1p1Q1Rb1/1q5p/6r1/2PpB3/1p1P2P1/P1N4P/5RK1 w - - 0 1",
@@ -684,6 +685,7 @@
 "2016-08-01":"r2qr1k1/pp3p1p/n1p3p1/6P1/3P1Q2/8/PPP2PP1/2KR3R w - - 0 1",
 "2016-08-05":"8/R4pp1/3kpb1p/2p5/2PnB3/3P2P1/R4PKP/2r5 w - - 0 1",
 "2016-08-06":"r3rk2/2p1q1p1/p1Pb1n1p/P5N1/1pQPp1b1/2P5/1P3PPP/RNB1R1K1 w - - 0 1",
+"2016-08-07":"r1b1kbnr/pp1np1p1/1qp1p2p/8/3P4/3B4/PPPB1PPP/RN1QK2R w KQkq - 0 1",
 "2016-08-09":"r1b1kb1r/pp2pppp/2n5/qB1pN3/5Q2/2n1P3/PPP2PPP/R1B1K2R w KQkq - 0 1",
 "2016-08-13":"8/2p5/p1P1pp2/p5p1/P3P1P1/4P1kP/2P1K3/8 w - - 0 1",
 "2016-08-23":"2r3k1/5pp1/4p2p/8/1p2Q3/6P1/PPq2P1P/3R2K1 w - - 0 1",
@@ -1949,6 +1951,7 @@
 "2013-09-14":"Powerful One Mover",
 "2013-09-21":"White to Play and Win",
 "2013-09-22":"Mate in 2",
+"2013-09-27":"Condemned to Prison",
 "2013-09-29":"Mate in 2",
 "2013-10-01":"Mate in 4",
 "2013-10-06":"Clearing the Ranks",
@@ -2168,6 +2171,7 @@
 "2016-08-01":"Bait And Switch",
 "2016-08-05":"Inevitable Finish",
 "2016-08-06":"Perfect Place, Perfect Time",
+"2016-08-07":"From Side To Side",
 "2016-08-09":"Who Is First",
 "2016-08-13":"Miracle Draw",
 "2016-08-23":"Revelation",
@@ -3141,6 +3145,10 @@
 "2026-12-12":{
 "id":"ZV6wD",
 "fen":"r5k1/3Q1pPp/8/1pB3n1/3n4/3PP3/3N1P2/q2BK2R b K - 0 1"
+},
+"2026-12-13":{
+"id":"tAG8m",
+"fen":"2r5/8/8/p7/1p1pk1P1/1P1R3P/P2K4/8 b - - 1 1"
 }
 }
 }
