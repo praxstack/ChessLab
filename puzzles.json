@@ -12,6 +12,7 @@
 "2007-06-26":"2r5/2P4R/p3kp1p/n3pNpP/1b2P1P1/4B3/5P2/6K1 w - - 0 1",
 "2007-06-27":"B7/1R3pp1/2k1pn1p/2P5/1p6/1K4Pr/PP6/8 w - - 0 1",
 "2007-07-02":"1r2r1k1/1pRb2pp/pn1qp3/3p1p2/3P4/1PQBPNP1/1P3PP1/5RK1 w - - 0 1",
+"2007-07-04":"rn2k3/6Rr/bp2p2B/p2pN3/2pP2Pq/P1Pn4/5P2/R5K1 w q - 0 1",
 "2007-07-06":"rn2k2r/pp3p1p/3b4/qNpPpN2/8/8/PPP3PP/R2QK2R w KQkq - 0 1",
 "2007-07-14":"1r4k1/1p2nrbR/p2qp1p1/4NpQ1/3P4/3B2P1/PP3P2/1K5R w - - 0 1",
 "2007-07-21":"2kr2r1/pp6/2q2p1b/N1P2P1p/P2ppn2/3n1B2/1BQ3PP/1R3RK1 b - - 0 1",
@@ -656,6 +657,7 @@
 "2016-04-10":"kB1Q4/1p6/q7/8/8/8/8/4K3 w - - 0 1",
 "2016-04-11":"6k1/4Bp1p/8/8/8/8/8/4K2R w K - 0 1",
 "2016-04-13":"4r1k1/p4pqp/1b3R2/2pN4/2P2Q2/P3P2P/6PK/8 w - - 0 1",
+"2016-04-16":"r4r1k/1b4b1/1p4Qp/p6p/2BRp2q/PP2P3/1B4P1/2R3K1 w - - 0 1",
 "2016-05-02":"n7/1p6/8/1nQ5/kP6/P7/2K5/8 w - - 0 1",
 "2016-05-05":"r3q3/pp3R2/2p1n1pk/4P1b1/2BPQ1P1/7P/PP6/5R1K w - - 0 1",
 "2016-05-06":"rnbq2kr/pp2pp1p/6pB/1B1nb3/3N4/2N5/PPP3PP/R2Q1RK1 w - - 0 1",
@@ -1487,7 +1489,8 @@
 "2026-12-10":"1r3rk1/5pb1/bq1p2p1/n1pP2Np/4QP1P/1P4P1/P5B1/1R1NR1K1 b - - 0 1",
 "2026-12-11":"3k4/5pb1/2P5/pN5P/1p6/1P3p2/1P6/3K4 w - - 0 1",
 "2026-12-12":"5r2/p4b2/nbp4p/5Bpk/1R6/B3P1P1/P4K2/8 w - - 0 1",
-"2026-12-13":"1k6/pb6/1p6/N4q2/3Q1pr1/2p5/6PP/3R3K w - - 0 1"
+"2026-12-13":"1k6/pb6/1p6/N4q2/3Q1pr1/2p5/6PP/3R3K w - - 0 1",
+"2026-12-14":"1r3rk1/4n3/b2bp2p/p2P2n1/3Q3p/P1N4B/1P1R2RP/6K1 b - - 0 1"
 },
 "names":{
 "2007-05-13":"Just in Time...",
@@ -1501,6 +1504,7 @@
 "2007-06-26":"That Pesky Bishop!",
 "2007-06-27":"Everyone Participates",
 "2007-07-02":"Clear Out The Defense!",
+"2007-07-04":"Does It All Really Work?",
 "2007-07-06":"Lots of Work to Win a Rook!",
 "2007-07-14":"Seems obvious but why does it work?",
 "2007-07-21":"Best Moves! No hint...",
@@ -2145,6 +2149,7 @@
 "2016-04-10":"Max Lange`s Mating Pattern",
 "2016-04-11":"Morphy`s Mating Pattern",
 "2016-04-13":"Uhlmann - Bronstein, Szombathely 1966",
+"2016-04-16":"Polugaevsky - Ftacnik, Lucerne 1982",
 "2016-05-02":"Nuances",
 "2016-05-05":"Simul Brilliancy",
 "2016-05-06":"Nezhmetdinov - Ermolin, Kazan 1946",
@@ -2973,7 +2978,8 @@
 "2026-12-10":"Caught in the Spotlight",
 "2026-12-11":"Royal Ankle Breaker",
 "2026-12-12":"Smoke Out",
-"2026-12-13":"Locked in a Deep Freeze"
+"2026-12-13":"Locked in a Deep Freeze",
+"2026-12-14":"\u2019Tis the Season for M1"
 },
 "lichess":{
 "2026-10-28":{
@@ -3155,6 +3161,10 @@
 "2026-12-13":{
 "id":"tAG8m",
 "fen":"2r5/8/8/p7/1p1pk1P1/1P1R3P/P2K4/8 b - - 1 1"
+},
+"2026-12-14":{
+"id":"Kg8Cv",
+"fen":"8/1rpQ2pk/4p2p/p2bP3/2p2P2/2N3Pq/P2R3P/6K1 w - - 0 1"
 }
 }
 }
