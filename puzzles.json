@@ -783,6 +783,7 @@
 "2017-11-09":"1r1n2k1/2p1B1pp/8/5B1P/4pNn1/4rPPR/p4q2/3Q3K w - - 0 1",
 "2017-11-18":"8/8/8/8/5N2/6pp/4K2p/7k w - - 0 1",
 "2017-11-20":"5Q2/1p1k1p2/1b2bBp1/4P3/1P5P/3p2K1/6B1/2r5 w - - 0 1",
+"2017-11-23":"r3r2k/p1q3pp/2p3n1/1p2Pp2/5P2/1BP3Q1/P5PP/R4R1K w - - 0 1",
 "2017-11-24":"3N4/k7/n7/8/P3r3/PR3K2/8/8 w - - 0 1",
 "2017-11-26":"r1bqnr2/pp1pp1bp/4P1p1/n2Q4/6k1/2N1B3/PPP2PPP/R3K2R w KQ - 0 1",
 "2017-11-28":"8/3qp1kp/1r1p2p1/1NpP1r2/Pn2RP2/1P4P1/6KP/1R1Q4 w - - 0 1",
@@ -1490,7 +1491,8 @@
 "2026-12-11":"3k4/5pb1/2P5/pN5P/1p6/1P3p2/1P6/3K4 w - - 0 1",
 "2026-12-12":"5r2/p4b2/nbp4p/5Bpk/1R6/B3P1P1/P4K2/8 w - - 0 1",
 "2026-12-13":"1k6/pb6/1p6/N4q2/3Q1pr1/2p5/6PP/3R3K w - - 0 1",
-"2026-12-14":"1r3rk1/4n3/b2bp2p/p2P2n1/3Q3p/P1N4B/1P1R2RP/6K1 b - - 0 1"
+"2026-12-14":"1r3rk1/4n3/b2bp2p/p2P2n1/3Q3p/P1N4B/1P1R2RP/6K1 b - - 0 1",
+"2026-12-15":"Q4bk1/3R2p1/5pNp/1p6/1P2PPKP/1q6/2n5/8 b - - 0 47"
 },
 "names":{
 "2007-05-13":"Just in Time...",
@@ -2275,6 +2277,7 @@
 "2017-11-09":"Exquisite Mating Initiative",
 "2017-11-18":"Halberstadt, Ce Soir 1937",
 "2017-11-20":"Pushed To The Limit",
+"2017-11-23":"Kolisch-Loyd 1867",
 "2017-11-24":"No Way Out",
 "2017-11-26":"Dropping The Hammer",
 "2017-11-28":"Gheorghiu-Gass, Z\u00fcrich 1986",
@@ -2979,7 +2982,8 @@
 "2026-12-11":"Royal Ankle Breaker",
 "2026-12-12":"Smoke Out",
 "2026-12-13":"Locked in a Deep Freeze",
-"2026-12-14":"\u2019Tis the Season for M1"
+"2026-12-14":"\u2019Tis the Season for M1",
+"2026-12-15":"Skate to M2 \u26f8\ufe0f"
 },
 "lichess":{
 "2026-10-28":{
