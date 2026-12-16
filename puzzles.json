@@ -507,6 +507,7 @@
 "2014-04-12":"r1bqk3/p3ppb1/1p4p1/2pNQ2n/2B5/3P2P1/PPP2P2/R1B1K3 w Qq - 0 1",
 "2014-04-21":"q1r4k/p3pQbp/5Np1/1p6/1P6/P3P3/1B3PPP/3b2K1 w - - 0 1",
 "2014-04-24":"1k1r3r/2p2ppp/pp2n3/3B4/q3P3/4QP2/P4P1P/1RR4K w k - 0 1",
+"2014-05-06":"r1bqkb1r/pppp2p1/2n2n1p/4N3/2BP1p2/P1N5/1PP2PPP/R1BQK2R w KQkq - 0 1",
 "2014-05-10":"6rk/7p/Ppb3qb/4p3/8/2N1B1PP/2n2R1K/1RQ5 w - - 0 1",
 "2014-05-17":"4kbr1/1rp1n2p/p1q1P3/B4pp1/N3p3/4P3/PPQ2P2/2KR2R1 w - - 0 1",
 "2014-05-18":"q2k4/3q2R1/8/8/8/4K3/8/7R w K - 0 1",
@@ -1494,7 +1495,8 @@
 "2026-12-12":"5r2/p4b2/nbp4p/5Bpk/1R6/B3P1P1/P4K2/8 w - - 0 1",
 "2026-12-13":"1k6/pb6/1p6/N4q2/3Q1pr1/2p5/6PP/3R3K w - - 0 1",
 "2026-12-14":"1r3rk1/4n3/b2bp2p/p2P2n1/3Q3p/P1N4B/1P1R2RP/6K1 b - - 0 1",
-"2026-12-15":"Q4bk1/3R2p1/5pNp/1p6/1P2PPKP/1q6/2n5/8 b - - 0 47"
+"2026-12-15":"Q4bk1/3R2p1/5pNp/1p6/1P2PPKP/1q6/2n5/8 b - - 0 47",
+"2026-12-16":"1Qb1k2r/r3n1pp/1p2N1q1/2b5/1n6/1BN5/1PPB2PP/2KR1R2 b k - 0 23"
 },
 "names":{
 "2007-05-13":"Just in Time...",
@@ -2003,6 +2005,7 @@
 "2014-04-12":"Kandas - Plumb, Gilbert 2012",
 "2014-04-21":"One And Done",
 "2014-04-24":"Mate in 7",
+"2014-05-06":"Mate in 4",
 "2014-05-10":"Wang - Green, U.S. Amateur West Championship 2011",
 "2014-05-17":"The Long Journey",
 "2014-05-18":"Rooks Over Queens",
@@ -2987,7 +2990,8 @@
 "2026-12-12":"Smoke Out",
 "2026-12-13":"Locked in a Deep Freeze",
 "2026-12-14":"\u2019Tis the Season for M1",
-"2026-12-15":"Skate to M2 \u26f8\ufe0f"
+"2026-12-15":"Skate to M2 \u26f8\ufe0f",
+"2026-12-16":"Gift Wrapped Mate in 3 \ud83c\udf81"
 },
 "lichess":{
 "2026-10-28":{
