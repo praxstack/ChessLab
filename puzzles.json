@@ -509,6 +509,7 @@
 "2014-04-24":"1k1r3r/2p2ppp/pp2n3/3B4/q3P3/4QP2/P4P1P/1RR4K w k - 0 1",
 "2014-05-10":"6rk/7p/Ppb3qb/4p3/8/2N1B1PP/2n2R1K/1RQ5 w - - 0 1",
 "2014-05-17":"4kbr1/1rp1n2p/p1q1P3/B4pp1/N3p3/4P3/PPQ2P2/2KR2R1 w - - 0 1",
+"2014-05-18":"q2k4/3q2R1/8/8/8/4K3/8/7R w K - 0 1",
 "2014-05-22":"6k1/p4p2/2Q3pp/3Br3/Pq6/4P1P1/7P/4R1K1 w - - 0 1",
 "2014-05-28":"b1q1r1k1/2pn1Nbp/nr1p2p1/4p3/3PBB2/1Q2P3/PP3PPP/R4RK1 w - - 0 1",
 "2014-06-01":"5bk1/3R1N1p/6p1/2p5/3pPq2/1r1P4/Q4PPP/2r1R1K1 w - - 0 1",
@@ -1402,6 +1403,7 @@
 "2026-05-14":"r1b1kb1r/pppq1ppp/1n6/3Bp1B1/6P1/2P2N1P/PPP2P2/R2QK2R w KQk - 0 1",
 "2026-05-15":"7k/6qp/3BP2N/P4p1P/8/8/K7/8 w - - 0 1",
 "2026-05-18":"3k4/2p2ppp/1p1p1q1b/5Q2/7P/2P1B1P1/1P3P2/6K1 w - - 0 1",
+"2026-05-22":"7r/p4R2/kpp1R2r/4p3/1P1pP2q/P2P4/2PQ2P1/6K1 w - - 0 1",
 "2026-05-29":"6k1/5ppp/1p3q2/3r1p2/r2P4/P2Q2P1/R4P1P/2R3K1 w - - 0 1",
 "2026-06-02":"r4r1k/1RQ2pp1/p3p3/P3N2p/3p1qn1/8/5PPP/2R3K1 w - - 0 1",
 "2026-06-08":"r1b1k2r/ppppqppp/2n5/4n3/1PP2B2/5N2/1P1NPPPP/R2QKB1R b KQkq - 0 8",
@@ -2003,6 +2005,7 @@
 "2014-04-24":"Mate in 7",
 "2014-05-10":"Wang - Green, U.S. Amateur West Championship 2011",
 "2014-05-17":"The Long Journey",
+"2014-05-18":"Rooks Over Queens",
 "2014-05-22":"Inch By Inch",
 "2014-05-28":"The Old Trick",
 "2014-06-01":"White To Win",
@@ -2893,6 +2896,7 @@
 "2026-05-14":"Chain Reaction Activated",
 "2026-05-15":"Serving Humble Pie \ud83e\udd67",
 "2026-05-18":"Overloaded",
+"2026-05-22":"Grand Opening",
 "2026-05-29":"Mind if I Squeeze In?",
 "2026-06-02":"Reveal at Your Own Risk",
 "2026-06-08":"Their Worst Nightmare \ud83d\ude31",
@@ -3169,6 +3173,10 @@
 "2026-12-14":{
 "id":"Kg8Cv",
 "fen":"8/1rpQ2pk/4p2p/p2bP3/2p2P2/2N3Pq/P2R3P/6K1 w - - 0 1"
+},
+"2026-12-16":{
+"id":"ibEyB",
+"fen":"rnb1k2r/1p3pp1/p4n2/3p4/3NP3/1P4q1/PB1NPRB1/R2Q2K1 b kq - 1 1"
 }
 }
 }
