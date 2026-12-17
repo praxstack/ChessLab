@@ -896,6 +896,7 @@
 "2019-05-22":"8/5R2/4ppp1/3p1k1p/3P1P1P/r3PK2/3r1P2/5R2 w - - 0 1",
 "2019-05-27":"1R4nk/p1qN2rp/3b4/2p5/2P1Q3/P2B3P/5PP1/6K1 w - - 0 1",
 "2019-05-28":"3q2k1/p5pp/2r1p3/1bR1QPb1/3p4/7B/PP5P/4R1K1 b - - 0 1",
+"2019-05-31":"5rk1/4b1pp/p3q3/1p2PP2/4Q3/1P3N1P/nB3P2/1K1R4 b - - 0 1",
 "2019-06-01":"2r3k1/2r2ppp/8/8/p7/1p6/PP3RPP/1K3R2 b - - 0 1",
 "2019-06-02":"r5k1/p5b1/2q1p1pp/3r1n2/3NNP2/1QP3P1/PP3K1P/3R1R2 b - - 0 1",
 "2019-06-05":"1rbk2B1/p2p4/3p1Npp/1p2p3/4P3/3P4/PPn3PP/5R1K w - - 0 1",
@@ -1212,6 +1213,7 @@
 "2023-08-13":"5N2/N7/2P2p1p/2qp1kpP/8/3PP2P/8/3K4 w - - 0 1",
 "2023-08-27":"1q3k2/2b2p1p/8/6Q1/1p6/4B3/1K6/8 w - - 0 1",
 "2023-09-08":"3R3r/5pbk/1pB1p1p1/4P1Pn/8/r1p5/P4PP1/2K4R w - - 0 24",
+"2023-09-09":"4nb1r/1q6/R1N2p1n/R2bpk1K/7Q/4PrB1/3P4/8 w - - 0 1",
 "2023-09-16":"8/2q1r2k/p3PQp1/2p3PN/3p2bP/5R2/KP6/8 w - - 0 1",
 "2023-09-17":"1r4k1/1p3p2/3b1n2/2Np1B2/1P1Q1q1p/5P1P/5P2/4R2K w - - 0 1",
 "2023-09-19":"2kr4/ppp4R/1b2p3/3pB1Qp/P2P3N/1q4P1/1P5P/7K b - - 0 1",
@@ -2395,6 +2397,7 @@
 "2019-05-22":"One Move Threat",
 "2019-05-27":"Quiet Knight Playing Strong Role",
 "2019-05-28":"Taking Squares and Material",
+"2019-05-31":"No Time To Waste",
 "2019-06-01":"Approaching The Corner",
 "2019-06-02":"Exploiting The Unprotected",
 "2019-06-05":"The Dominant Knight",
@@ -2710,6 +2713,7 @@
 "2023-08-13":"Knightmare Shadows",
 "2023-08-27":"Cross-Eyed by Troitsky's Cross-Pins",
 "2023-09-08":"It's Not a Bug, It's Forced Mate!",
+"2023-09-09":"Finding Clarity in the Jungle",
 "2023-09-16":"Will the Seventh Rank Defense Stand?",
 "2023-09-17":"Unclog the Tactical Pathway",
 "2023-09-19":"Tap Dancing on the Light Squares",
@@ -3183,6 +3187,10 @@
 "2026-12-16":{
 "id":"ibEyB",
 "fen":"rnb1k2r/1p3pp1/p4n2/3p4/3NP3/1P4q1/PB1NPRB1/R2Q2K1 b kq - 1 1"
+},
+"2026-12-17":{
+"id":"qk5tG",
+"fen":"8/B3bK2/5p1k/6r1/6R1/p7/6p1/8 w - - 1 1"
 }
 }
 }
