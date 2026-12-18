@@ -309,6 +309,7 @@
 "2011-06-09":"7r/8/8/3b3p/7p/7p/2B4P/2k1K2R w Kk - 0 1",
 "2011-06-10":"8/R1Q4p/5pk1/6p1/3P1r2/1PN1qP1P/1PP3PK/4b3 b - - 0 1",
 "2011-06-14":"r2Nqb1r/pQ1bp1pp/1pn1p3/2kp4/P1p2B2/2P5/1PP2PPP/R3KB1R w - - 0 1",
+"2011-06-24":"1rkr4/qp3p1p/p4N2/4Q3/1PbNP3/3R4/1PP3PP/7K w - - 0 1",
 "2011-06-27":"3b2k1/p5p1/3q3p/2pn1p2/7P/P1B1RQ2/1P4P1/2K5 w - - 0 1",
 "2011-07-14":"k7/8/K5r1/PQ2B3/8/8/8/8 w - - 0 1",
 "2011-07-17":"2b1k3/7R/p2R4/1prn4/6P1/3B1P2/PKP4P/8 w KQkq - 0 1",
@@ -587,6 +588,7 @@
 "2015-03-16":"r2qbrnk/ppp5/3pPb1P/3P2Q1/2P5/2NB4/PP4P1/2K2R1R w - - 0 1",
 "2015-03-22":"r1br4/pppknQpp/2n5/q3p3/2B5/2N5/PPPP1PPP/R1B1K1NR w KQ - 0 1",
 "2015-03-27":"r1bqr1k1/ppp1bppp/2n3n1/4N2R/2pP1PP1/2PQ4/PP5P/R1B2BK1 w - - 0 1",
+"2015-04-02":"r1br2k1/4p1b1/pq2pn2/1p4N1/7Q/3B4/PPP3PP/R4R1K w - - 0 1",
 "2015-04-19":"8/2Q4p/p3pqpk/3pN3/b3nP2/4P3/6PP/3R2K1 w - - 0 1",
 "2015-04-20":"r3k1r1/pbnp1Rb1/1p2q1QB/2pNp3/4P3/3P2P1/PPP4P/R5KB w - - 0 1",
 "2015-05-01":"r1b3k1/p1B3pp/1p3b2/q2n4/8/P4Q2/1P3PPP/2R1R1K1 w - - 0 1",
@@ -1509,7 +1511,8 @@
 "2026-12-14":"1r3rk1/4n3/b2bp2p/p2P2n1/3Q3p/P1N4B/1P1R2RP/6K1 b - - 0 1",
 "2026-12-15":"Q4bk1/3R2p1/5pNp/1p6/1P2PPKP/1q6/2n5/8 b - - 0 47",
 "2026-12-16":"1Qb1k2r/r3n1pp/1p2N1q1/2b5/1n6/1BN5/1PPB2PP/2KR1R2 b k - 0 23",
-"2026-12-17":"1r1r1n2/p3pQbk/8/2p1N3/2P1pP2/3p2P1/q3n1PK/3B3R w - - 0 1"
+"2026-12-17":"1r1r1n2/p3pQbk/8/2p1N3/2P1pP2/3p2P1/q3n1PK/3B3R w - - 0 1",
+"2026-12-18":"r6k/1bp1rpp1/1n5p/1p6/5PP1/qPB1p3/P6R/KB2Q3 w - - 0 1"
 },
 "names":{
 "2007-05-13":"Just in Time...",
@@ -1820,6 +1823,7 @@
 "2011-06-09":"White to Draw",
 "2011-06-10":"Black Draws",
 "2011-06-14":"Mate in 2",
+"2011-06-24":"Sutovsky - Dvoirys, Aeroflot Open 2003",
 "2011-06-27":"Adding a Second Participant",
 "2011-07-14":"Down to a Clear Resolution",
 "2011-07-17":"One Square",
@@ -2098,6 +2102,7 @@
 "2015-03-16":"Mate in 3",
 "2015-03-22":"Mate in 2",
 "2015-03-27":"A.W.Fox vs Bauer, 1901",
+"2015-04-02":"Jennifer Shahade - Albert Chow, Philadelphia, 1998",
 "2015-04-19":"Mate in 3",
 "2015-04-20":"Mate in 3",
 "2015-05-01":"Interference",
@@ -3017,7 +3022,8 @@
 "2026-12-14":"\u2019Tis the Season for M1",
 "2026-12-15":"Skate to M2 \u26f8\ufe0f",
 "2026-12-16":"Gift Wrapped Mate in 3 \ud83c\udf81",
-"2026-12-17":"Mate in 4 is Coming to Town!"
+"2026-12-17":"Mate in 4 is Coming to Town!",
+"2026-12-18":"Clear Room for Mate in 5"
 },
 "lichess":{
 "2026-10-28":{
