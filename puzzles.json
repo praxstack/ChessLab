@@ -251,6 +251,7 @@
 "2010-08-02":"1nr3k1/2r2ppp/4pn2/p1NqN3/3P1Q2/R7/1P3PPP/3R2K1 b - - 0 1",
 "2010-08-06":"1B6/8/5kP1/8/8/7K/8/1r1B2N1 w KQkq - 0 1",
 "2010-08-10":"2r3k1/p1r2pp1/1q2pn1p/4n3/1PBR3B/P7/2Q2PPP/2NR2K1 w - - 0 1",
+"2010-08-12":"2k5/8/2K4p/4p3/8/3P4/2P5/8 b - - 0 1",
 "2010-08-19":"8/p3k1pp/3p4/1PpPn3/8/P5B1/5KPP/8 w - - 0 1",
 "2010-08-23":"4r2k/pp1q4/2pn2pP/3pr1B1/3P1PR1/2P1P3/P1Q1K3/7R w - - 0 1",
 "2010-08-29":"2bqrbk1/r4p2/p2p3p/PppPpP2/4Q2P/1PP3P1/2B1RP2/R5K1 w - - 0 1",
@@ -827,6 +828,7 @@
 "2018-04-20":"8/2k5/3r2p1/1p1PKp1p/1PbR1P1P/2N3P1/8/8 w - - 0 1",
 "2018-05-09":"3r4/p1kq2p1/2n2p2/1QP3p1/2Pp4/P5P1/5PBP/4R1K1 w - - 0 1",
 "2018-05-24":"5rk1/r1q2p1p/2b1pQ2/p1Pp1p2/1R6/3BP3/P4PPP/1R4K1 w - - 0 1",
+"2018-05-30":"r1b2r2/pp4pk/1qp2npp/4p1B1/1b2P2Q/1BNP3P/PPP3P1/R4R1K w Qq - 0 1",
 "2018-06-04":"r1q2n1k/1b2rBpp/1QpR1p2/4p3/p3P3/1P6/PB3PPP/3R2K1 w - - 0 1",
 "2018-06-13":"r3rn1k/1bqnb1pp/ppp2p2/2P2P2/2BPQ2N/P3PR2/1P4PP/R1B3K1 w - - 0 1",
 "2018-06-20":"2r5/pb3pk1/5qp1/2p5/2P1p3/1N1rP1P1/PQ3PK1/2R4R w - - 0 1",
@@ -1758,6 +1760,7 @@
 "2010-08-02":"The Power of Sacrifice",
 "2010-08-06":"Wotawa, 1916",
 "2010-08-10":"Overbearing Pressure",
+"2010-08-12":"Endgame Calculation",
 "2010-08-19":"Visualization Test",
 "2010-08-23":"Priorities In Chess",
 "2010-08-29":"Simple Chess",
@@ -2334,6 +2337,7 @@
 "2018-04-20":"Finesse With The Knight",
 "2018-05-09":"Open Scope",
 "2018-05-24":"Hort-Portisch, Madrid 1973",
+"2018-05-30":"Karel Treybal - Moll, Berlin 1906",
 "2018-06-04":"Mecking - Juarex, Sao 1972",
 "2018-06-13":"Papantoniou-Koutilin, Athens 1935",
 "2018-06-20":"Favorable Exchange",
@@ -3203,6 +3207,10 @@
 "2026-12-17":{
 "id":"qk5tG",
 "fen":"8/B3bK2/5p1k/6r1/6R1/p7/6p1/8 w - - 1 1"
+},
+"2026-12-18":{
+"id":"m2UGt",
+"fen":"2kr3r/ppp4R/1q2p3/8/8/1P1Q2p1/P1P3P1/3R3K w - - 1 1"
 }
 }
 }
