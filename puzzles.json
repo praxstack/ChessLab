@@ -92,6 +92,7 @@
 "2008-06-02":"3r2k1/2p1Bp2/6p1/Q7/2q4P/2P5/P4KP1/2R5 b - - 0 1",
 "2008-06-30":"2krr3/pp5p/5qp1/2pPnp2/2P5/2Q1RP1B/P4P1P/4R1K1 b - - 0 1",
 "2008-07-04":"k1N5/2p5/8/1P6/8/8/7K/8 w - - 0 1",
+"2008-07-11":"5r2/1R2Qppk/1bp2r2/3p4/6K1/6P1/2P2P1P/5b2 b - - 0 1",
 "2008-07-16":"r3r1k1/3nBpp1/p3p2p/1pPq4/1b2Q3/5N2/5PPP/2R2RK1 w - - 0 1",
 "2008-07-17":"8/8/PK3p2/3kbP2/7p/2p4P/3B4/8 w - - 0 1",
 "2008-07-19":"5B2/5p2/8/4P3/3P4/1pP4B/pP6/k1K5 w - - 0 1",
@@ -966,6 +967,7 @@
 "2020-01-25":"8/1p6/8/P2B4/7p/1P2p1kP/4P1r1/4K3 w - - 0 1",
 "2020-01-29":"8/ppk1p3/2p3Rp/P3p1bP/2B1P3/1P3P2/2Pr1P2/5K2 w - - 0 1",
 "2020-02-02":"3q3k/2p2p2/1p3p1p/4nQ1P/p3B3/P1P3P1/1P1r1P1K/4R3 b - - 1 1",
+"2020-02-04":"3rr1k1/2Q2pb1/p2B2pp/8/P3P1n1/2N2q2/1PP2P1P/3R1RK1 b - - 1 1",
 "2020-02-07":"1r3rk1/p4ppp/3B4/P2N4/2BpPQq1/3P2Pb/8/R6K b - - 0 25",
 "2020-02-11":"1r1r2k1/1p3p2/p1p2bp1/7p/2Pn3P/2B1q1P1/PP1RPQB1/2R3K1 b - - 1 27",
 "2020-02-16":"2k2r2/QR2np2/2pb1Nb1/4q1pp/8/2n5/2P3PP/5R1K w - - 0 1",
@@ -1609,6 +1611,7 @@
 "2008-06-02":"Counter Attack Before Defense",
 "2008-06-30":"Seeing Ahead",
 "2008-07-04":"Seeing Through the Endgame",
+"2008-07-11":"All Out For Mate",
 "2008-07-16":"Double/Discovery Attack",
 "2008-07-17":"Bishop and Pawn Endgame",
 "2008-07-19":"Creative Mating Pattern",
@@ -2483,6 +2486,7 @@
 "2020-01-25":"Troitsky Jazz",
 "2020-01-29":"Quicksand",
 "2020-02-02":"The Best Defense",
+"2020-02-04":"Point Counter Point",
 "2020-02-07":"Step By Step",
 "2020-02-11":"Tal Tuesday",
 "2020-02-16":"Contemplating the Finish Line",
@@ -3227,6 +3231,10 @@
 "2026-12-18":{
 "id":"m2UGt",
 "fen":"2kr3r/ppp4R/1q2p3/8/8/1P1Q2p1/P1P3P1/3R3K w - - 1 1"
+},
+"2026-12-19":{
+"id":"TpQ6K",
+"fen":"1rb4r/2k3bp/2pn2p1/p4p2/2B1p3/N3BP2/PP4PP/1R1R2K1 w - - 0 1"
 }
 }
 }
