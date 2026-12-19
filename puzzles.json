@@ -516,6 +516,7 @@
 "2014-04-24":"1k1r3r/2p2ppp/pp2n3/3B4/q3P3/4QP2/P4P1P/1RR4K w k - 0 1",
 "2014-05-06":"r1bqkb1r/pppp2p1/2n2n1p/4N3/2BP1p2/P1N5/1PP2PPP/R1BQK2R w KQkq - 0 1",
 "2014-05-10":"6rk/7p/Ppb3qb/4p3/8/2N1B1PP/2n2R1K/1RQ5 w - - 0 1",
+"2014-05-15":"4q2k/1p2b2p/p2p2r1/2rPpN1R/8/7P/PP2QRP1/6K1 w - - 0 1",
 "2014-05-17":"4kbr1/1rp1n2p/p1q1P3/B4pp1/N3p3/4P3/PPQ2P2/2KR2R1 w - - 0 1",
 "2014-05-18":"q2k4/3q2R1/8/8/8/4K3/8/7R w K - 0 1",
 "2014-05-22":"6k1/p4p2/2Q3pp/3Br3/Pq6/4P1P1/7P/4R1K1 w - - 0 1",
@@ -1519,7 +1520,8 @@
 "2026-12-15":"Q4bk1/3R2p1/5pNp/1p6/1P2PPKP/1q6/2n5/8 b - - 0 47",
 "2026-12-16":"1Qb1k2r/r3n1pp/1p2N1q1/2b5/1n6/1BN5/1PPB2PP/2KR1R2 b k - 0 23",
 "2026-12-17":"1r1r1n2/p3pQbk/8/2p1N3/2P1pP2/3p2P1/q3n1PK/3B3R w - - 0 1",
-"2026-12-18":"r6k/1bp1rpp1/1n5p/1p6/5PP1/qPB1p3/P6R/KB2Q3 w - - 0 1"
+"2026-12-18":"r6k/1bp1rpp1/1n5p/1p6/5PP1/qPB1p3/P6R/KB2Q3 w - - 0 1",
+"2026-12-19":"r4k2/5P2/B2P4/4bP2/7p/1rp1pP2/8/4K1R1 w - - 0 1"
 },
 "names":{
 "2007-05-13":"Just in Time...",
@@ -2037,6 +2039,7 @@
 "2014-04-24":"Mate in 7",
 "2014-05-06":"Mate in 4",
 "2014-05-10":"Wang - Green, U.S. Amateur West Championship 2011",
+"2014-05-15":"Morphy-Harrwitz, 4th Match game, 1858",
 "2014-05-17":"The Long Journey",
 "2014-05-18":"Rooks Over Queens",
 "2014-05-22":"Inch By Inch",
@@ -3037,7 +3040,8 @@
 "2026-12-15":"Skate to M2 \u26f8\ufe0f",
 "2026-12-16":"Gift Wrapped Mate in 3 \ud83c\udf81",
 "2026-12-17":"Mate in 4 is Coming to Town!",
-"2026-12-18":"Clear Room for Mate in 5"
+"2026-12-18":"Clear Room for Mate in 5",
+"2026-12-19":"Mate in 6 Down the Chimney"
 },
 "lichess":{
 "2026-10-28":{
