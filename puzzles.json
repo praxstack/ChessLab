@@ -631,6 +631,7 @@
 "2015-09-29":"1q1r1r1k/p1p1N1pp/2Q1R3/1p3p2/2nP4/2P4R/P1P3PP/6K1 w - - 0 1",
 "2015-10-01":"5rk1/2Rp1p2/5np1/1PQ2N1p/4P3/5PP1/1r1q1PK1/2R5 w - - 0 1",
 "2015-10-03":"2Q4R/6p1/6kp/8/6P1/1p3q2/1P2r1PK/8 w - - 0 1",
+"2015-10-06":"r4rk1/p2q3p/2bp2pP/bp6/4PpB1/2Q5/PPP2PNK/R4R2 w - - 0 1",
 "2015-10-20":"5rnk/p6p/nprNp1pP/3pPp2/q2p3Q/P1P5/1RP2PP1/2B2RK1 w - - 0 1",
 "2015-10-26":"2b5/5K2/7k/5p2/5N1P/8/1Bp5/8 w - - 0 1",
 "2015-10-27":"1k3r2/p3R2p/3N2p1/2p1B3/Pp6/5pP1/1P2nK1P/r7 w - - 0 1",
@@ -1195,6 +1196,7 @@
 "2022-12-23":"1R4r1/3p1p1p/2pQpk2/8/2N1bP2/2P3np/1P5K/2B5 b - - 0 1",
 "2022-12-25":"4K2k/6p1/6P1/3p4/8/8/2B2P1p/5Rn1 w - - 0 1",
 "2023-01-02":"3q4/kp6/p1p1Q3/P4n2/6p1/N5Pp/4R2P/7K b - - 0 1",
+"2023-01-09":"2q2rk1/1b4pp/p3p3/p4p2/P2Pn3/5N2/3QBPPP/2R3K1 w - - 0 1",
 "2023-01-10":"4q1k1/2r1r1Pp/1p1p4/1pp1pP1Q/3nP3/PP1PB1R1/1P5K/6R1 w - - 0 33",
 "2023-01-12":"r4r1k/3qp1bp/p1n3p1/1p3p2/3n1N2/NB3P2/PPbP2P1/R1B1QK2 w - - 0 1",
 "2023-01-13":"1r3r2/2b3np/p3bk2/1p3p1B/4p3/P3B2P/1PPR1P2/2K3R1 w - - 0 1",
@@ -2157,6 +2159,7 @@
 "2015-09-29":"Piece Assault",
 "2015-10-01":"Square Coverage",
 "2015-10-03":"D Bronstein - V Kortchnoi, Leningrad 1962",
+"2015-10-06":"No Interest In Her",
 "2015-10-20":"V.Anand - V.Ivanchuk, Tal Memorial World Blitz Cha",
 "2015-10-26":"Just In The Nick Of Time",
 "2015-10-27":"Step By Step, Move By Move",
@@ -2720,6 +2723,7 @@
 "2022-12-23":"A Long Way to Run",
 "2022-12-25":"A Surprise Coming Down the Chimney",
 "2023-01-02":"Forced Entry",
+"2023-01-09":"Capturing First and Last",
 "2023-01-10":"Fiona's Mate in Three Birthday Puzzle",
 "2023-01-12":"Capture Wisely",
 "2023-01-13":"Hard Pass",
@@ -3249,6 +3253,10 @@
 "2026-12-19":{
 "id":"TpQ6K",
 "fen":"1rb4r/2k3bp/2pn2p1/p4p2/2B1p3/N3BP2/PP4PP/1R1R2K1 w - - 0 1"
+},
+"2026-12-20":{
+"id":"3XuAm",
+"fen":"r5k1/p4pp1/1pp2n1r/q2p1Q1P/5P2/1PN1P3/PK1P4/3B2R1 w - - 0 1"
 }
 }
 }
