@@ -1295,6 +1295,7 @@
 "2024-06-27":"r1b1k2r/bpp2ppp/p2p4/8/P1B1P1nq/5N2/1P3PPP/RNBQR1K1 b kq - 0 12",
 "2024-06-30":"8/2R1Q1pk/3N1r1p/3P4/8/1q4P1/2R3KP/r7 b - - 0 1",
 "2024-07-03":"5r2/1pqbppkp/p4np1/4p3/6P1/1NP2P2/P1PQ4/2KR3R w - - 0 1",
+"2024-07-15":"r1bqk2r/pp3pbp/3pp1p1/8/1n1Pn3/1B3N1P/PP3PP1/RNBQ1RK1 w kq - 0 1",
 "2024-07-25":"6k1/6P1/5b1P/4p2K/8/5P2/8/8 w - - 0 1",
 "2024-08-01":"8/6P1/1k2p3/p2pP3/P1pKnP2/2P4p/1P6/8 b - - 0 1",
 "2024-08-02":"3qk1nr/1pp2ppp/1r2b3/p3P3/2P4Q/P4N1P/1b3PP1/R1B1KB1R w KQk - 0 1",
@@ -1527,7 +1528,8 @@
 "2026-12-16":"1Qb1k2r/r3n1pp/1p2N1q1/2b5/1n6/1BN5/1PPB2PP/2KR1R2 b k - 0 23",
 "2026-12-17":"1r1r1n2/p3pQbk/8/2p1N3/2P1pP2/3p2P1/q3n1PK/3B3R w - - 0 1",
 "2026-12-18":"r6k/1bp1rpp1/1n5p/1p6/5PP1/qPB1p3/P6R/KB2Q3 w - - 0 1",
-"2026-12-19":"r4k2/5P2/B2P4/4bP2/7p/1rp1pP2/8/4K1R1 w - - 0 1"
+"2026-12-19":"r4k2/5P2/B2P4/4bP2/7p/1rp1pP2/8/4K1R1 w - - 0 1",
+"2026-12-20":"1r3k2/p4ppp/b7/Qp3N2/3pP1P1/1P6/P2rqPK1/R6R w - - 0 1"
 },
 "names":{
 "2007-05-13":"Just in Time...",
@@ -2821,6 +2823,7 @@
 "2024-06-27":"A Royal Lullaby",
 "2024-06-30":"The Rocky Road to f1",
 "2024-07-03":"Which Battery Should You Charge?",
+"2024-07-15":"Leaping into a Fork",
 "2024-07-25":"Winning the Race, Losing the Game",
 "2024-08-01":"About That Promotion...",
 "2024-08-02":"Why the Long Face?",
@@ -3053,7 +3056,8 @@
 "2026-12-16":"Gift Wrapped Mate in 3 \ud83c\udf81",
 "2026-12-17":"Mate in 4 is Coming to Town!",
 "2026-12-18":"Clear Room for Mate in 5",
-"2026-12-19":"Mate in 6 Down the Chimney"
+"2026-12-19":"Mate in 6 Down the Chimney",
+"2026-12-20":"Smothered & Anastasia Mate in 7"
 },
 "lichess":{
 "2026-10-28":{
