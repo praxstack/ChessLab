@@ -5,7 +5,8 @@ import {STARTER_COURSES} from '../../shared/starter-courses.js';
 
 // Courses tab: your courses, what is due today, and the three ways to practise a course:
 // drill a line from memory, answer a quiz, or shuffle everything. All answers come from the
-// local /api/courses routes, so the schedule and progress live in this browser.
+// /api/courses routes: in the browser app they answer from IndexedDB, on the server
+// from the account database (server/course-routes.mjs), with the same handlers.
 
 const SIDE={w:'White',b:'Black',both:'Both sides'};
 const plural=(n,word)=>`${n} ${word}${n===1?'':'s'}`;
@@ -30,7 +31,7 @@ export default function Courses({request,settings}){
    onShuffle={async chapterId=>{const data=await call(`/api/courses/${course.course.id}/shuffle`,chapterId?{chapterId}:{});if(data)setSession({items:data.items,index:0,stats:{done:0,perfect:0,missed:[]}});}}
    onMode={async mode=>{if(await call(`/api/courses/${course.course.id}/mode`,{mode}))await open(course.course.id);}}
    onExport={async()=>{const data=await call(`/api/courses/${course.course.id}/pgn`);if(!data)return;const url=URL.createObjectURL(new Blob([data.pgn],{type:'application/x-chess-pgn'}));const a=document.createElement('a');a.href=url;a.download=`${course.course.id}.pgn`;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}}
-   onDelete={async()=>{if(!window.confirm(`Delete "${course.course.title}" and its progress from this browser? This can't be undone.`))return;if(await call(`/api/courses/${course.course.id}/delete`,{})){setCourse(null);await refresh();}}}/>;
+   onDelete={async()=>{if(!window.confirm(`Delete "${course.course.title}" and its progress? This can't be undone.`))return;if(await call(`/api/courses/${course.course.id}/delete`,{})){setCourse(null);await refresh();}}}/>;
 
  const installed=new Set((list?.courses||[]).map(c=>c.id));
  return <section className="courses-page" aria-label="Courses">
