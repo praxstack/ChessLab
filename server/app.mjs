@@ -90,9 +90,9 @@ export function createApp({databasePath = process.env.CHESSLAB_DB || resolve('da
   next();
  });
  app.use(['/api/import','/api/import-study','/api/games/:id/study'],express.json({limit:'1mb',strict:true}));
- // A course import carries up to 2 MB of PGN, the browser app's limit.
- app.use(['/api/courses','/api/courses/import'],express.json({limit:'3mb',strict:true}));
- app.use(express.json({limit:'256kb',strict:true}));
+ // Course creation and import get their larger parser in course-routes.mjs, after sign-in.
+ const generalJson=express.json({limit:'256kb',strict:true});
+ app.use((req,res,next)=>req.method==='POST'&&['/api/courses','/api/courses/import'].includes(req.path)?next():generalJson(req,res,next));
  app.use('/api',(req,res,next)=>{
   if (req.body && (Array.isArray(req.body) || typeof req.body !== 'object')) return res.status(400).json({error:'Expected a JSON object.'});
   req.body ??= {};
