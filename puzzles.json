@@ -966,6 +966,7 @@
 "2019-12-13":"2k1rr2/pp4Q1/2B3p1/6B1/2q5/8/P5P1/3R2K1 b - - 0 1",
 "2019-12-18":"r3kb2/pppq3p/2n2pb1/1B1p4/3Pp2Q/1NP1B3/PP3PrP/R3K2R b KQq - 0 1",
 "2019-12-23":"rnb3kr/ppp4p/3b3B/3Pp2n/2BP4/4KRp1/PPP3q1/RN1Q4 w - - 0 18",
+"2019-12-29":"r1k1r3/ppp3Qp/1b4q1/8/1n2N3/1P2P3/1P3P1P/1KRR4 w - - 0 1",
 "2020-01-02":"6k1/p4p1p/2b1pBp1/2qP4/P1n4P/2P3P1/1r2QPB1/3R2K1 w - - 1 26",
 "2020-01-10":"8/1p1r2kp/pq1rbpp1/4p3/4P3/2PB3P/PP2QPP1/R2R2K1 b - - 0 1",
 "2020-01-16":"r1b1k2r/pp1nqpp1/4p2p/3pP1N1/8/3BQ3/PP3PPP/2R2RK1 w kq - 0 20",
@@ -2500,6 +2501,7 @@
 "2019-12-13":"Kingpin",
 "2019-12-18":"Running on Empty",
 "2019-12-23":"Fog Lifter",
+"2019-12-29":"Don't Stand So Close",
 "2020-01-02":"Resolution Realized",
 "2020-01-10":"Walk the Line",
 "2020-01-16":"The Force is Strong with This One",
@@ -3269,6 +3271,10 @@
 "2026-12-20":{
 "id":"3XuAm",
 "fen":"r5k1/p4pp1/1pp2n1r/q2p1Q1P/5P2/1PN1P3/PK1P4/3B2R1 w - - 0 1"
+},
+"2026-12-21":{
+"id":"aRsBu",
+"fen":"8/1Qp2p1k/3p2pp/8/3P1PNb/2P3nP/PP3KP1/4r3 b - - 1 1"
 }
 }
 }
