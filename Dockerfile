@@ -57,6 +57,8 @@ COPY package.json package-lock.json ./
 RUN npm ci --omit=dev --no-audit --no-fund && npm cache clean --force
 COPY server ./server
 COPY shared ./shared
+# The server's Courses routes reuse the browser app's handlers (server/course-routes.mjs).
+COPY web/src/local ./web/src/local
 COPY --from=web /app/web/dist ./web/dist
 COPY --from=stockfish /out /opt/chesslab/engines
 COPY docker/entrypoint.sh /usr/local/bin/chesslab-entrypoint
