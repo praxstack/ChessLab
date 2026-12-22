@@ -149,6 +149,7 @@
 "2009-03-09":"4r2k/5pbp/q2p1np1/P1pP4/2N2P2/1rBQ3P/R5P1/4R1K1 w - - 0 1",
 "2009-03-22":"4r1k1/p1pp1p1p/6p1/3r4/4NP2/1P4P1/P6P/R4K2 w - - 0 1",
 "2009-03-24":"5R1r/3k1ppp/n2Np3/8/3R4/6P1/Pr2PP1P/6K1 b - - 0 1",
+"2009-04-02":"r1b2rk1/p3b2p/1pnqp1p1/2p5/2P5/1P1B1N2/PB1PQPP1/R3K2R w - - 0 1",
 "2009-04-08":"r3r1k1/1b3ppp/p7/3n1P2/Pb6/2NB2B1/1PP4P/R4R1K w - - 0 1",
 "2009-04-14":"r5k1/5p1p/2p3p1/q1Q4P/pp6/4R3/5PP1/5BK1 w - - 0 1",
 "2009-04-19":"4r1k1/5pp1/Q6p/8/6Pq/1P1N1P2/P5P1/4RK1n b - - 0 1",
@@ -1686,6 +1687,7 @@
 "2009-03-09":"Winning By Discovery",
 "2009-03-22":"Power of the Knight",
 "2009-03-24":"Piece Safety",
+"2009-04-02":"Attacking With Force: Minor Pieces",
 "2009-04-08":"Consolidating",
 "2009-04-14":"Sending in the Bait",
 "2009-04-19":"Mate in 2",
@@ -3279,6 +3281,10 @@
 "2026-12-21":{
 "id":"aRsBu",
 "fen":"8/1Qp2p1k/3p2pp/8/3P1PNb/2P3nP/PP3KP1/4r3 b - - 1 1"
+},
+"2026-12-22":{
+"id":"zEkxA",
+"fen":"2kr3r/pp2Qp2/2b2P2/q1p4p/8/4P3/PR2B3/1KR5 w - - 1 1"
 }
 }
 }
