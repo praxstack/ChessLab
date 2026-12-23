@@ -35,6 +35,7 @@
 "2007-09-09":"2rrk3/QR3pp1/2n1b2p/1BB1q3/3P4/8/P4PPP/6K1 w - - 0 1",
 "2007-09-10":"4Qbk1/ppq2ppn/8/3PNpP1/2p2P2/7P/4K3/8 w - - 0 1",
 "2007-09-18":"4q2k/5rb1/3pr1p1/p1p4p/Pp2P2R/3P1p1Q/1BP2P1P/6RK w - - 0 1",
+"2007-09-22":"k7/8/8/3n4/8/1p4RR/3p3p/7K w - - 0 1",
 "2007-09-27":"5k1r/p4p2/P1p3p1/2p4p/2P5/8/P1K5/3R4 w KQkq - 0 1",
 "2007-09-28":"8/8/P5rk/8/8/KpR5/8/8 w - - 0 1",
 "2007-10-01":"8/6q1/6pk/6p1/3R4/2B5/8/6K1 w KQkq - 0 1",
@@ -1541,7 +1542,8 @@
 "2026-12-19":"r4k2/5P2/B2P4/4bP2/7p/1rp1pP2/8/4K1R1 w - - 0 1",
 "2026-12-20":"1r3k2/p4ppp/b7/Qp3N2/3pP1P1/1P6/P2rqPK1/R6R w - - 0 1",
 "2026-12-21":"5K1k/6pp/5p2/3p3P/p2P4/2P2P1p/pB6/b7 w - - 0 1",
-"2026-12-22":"1k1r4/pppb2b1/7r/2RPpp1q/QRN3pP/1P2P3/5K2/8 w - - 0 1"
+"2026-12-22":"1k1r4/pppb2b1/7r/2RPpp1q/QRN3pP/1P2P3/5K2/8 w - - 0 1",
+"2026-12-23":"2r5/1b2pq2/5p1K/b1p1p3/5p2/n1r1p3/1n4pp/R4B1k w - - 0 1"
 },
 "names":{
 "2007-05-13":"Just in Time...",
@@ -1578,6 +1580,7 @@
 "2007-09-09":"Bada-bada-bing!",
 "2007-09-10":"Ditzy Black Queen",
 "2007-09-18":"The Long Diagonal",
+"2007-09-22":"Marathon Ending",
 "2007-09-27":"A Stale Draw",
 "2007-09-28":"Maneuver Mayhem",
 "2007-10-01":"Winning Imbalance",
@@ -3081,7 +3084,8 @@
 "2026-12-19":"Mate in 6 Down the Chimney",
 "2026-12-20":"Smothered & Anastasia Mate in 7",
 "2026-12-21":"Push, Zigzag to Mate in 8",
-"2026-12-22":"Mate in 9 Chase to the Center"
+"2026-12-22":"Mate in 9 Chase to the Center",
+"2026-12-23":"Discover a Mate in 10 Jackpot \ud83e\udd29"
 },
 "lichess":{
 "2026-10-28":{
