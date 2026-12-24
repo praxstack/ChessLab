@@ -1,6 +1,6 @@
 // Applies the colour theme setting to the page. public/theme-boot.js does the same before the first
 // paint, from the saved settings, so a reload never flashes the other theme.
-const metaColors = {light: '#fbfaf4', dark: '#1a2420'};
+const metaColors = {light: '#eef1ec', dark: '#0d1512'};
 
 export function applyTheme(theme, root = document.documentElement) {
   if (theme === 'light' || theme === 'dark') root.dataset.theme = theme;

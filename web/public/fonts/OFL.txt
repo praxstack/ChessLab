@@ -4,8 +4,10 @@ vollkorn-var.woff2       Vollkorn (variable, weights 400-900), Latin subset
 kalam-400.woff2          Kalam Regular, Latin subset
 kalam-700.woff2          Kalam Bold, Latin subset
 courier-prime-400.woff2  Courier Prime Regular, Latin subset
+geist-var.woff2          Geist (variable, weights 100-900), Latin subset, from @fontsource-variable/geist 5.3.1
+instrument-serif-400.woff2  Instrument Serif Regular, Latin subset, from @fontsource/instrument-serif 5.3.1
 
-The files are unmodified Latin-subset WOFF2 builds as served by Google Fonts.
+The files are unmodified Latin-subset WOFF2 builds (Google Fonts, or Fontsource where noted).
 Each family is licensed under the SIL Open Font License, Version 1.1, below.
 
 Copyright 2017 The Vollkorn Project Authors (https://github.com/FAlthausen/Vollkorn-Typeface)
@@ -13,6 +15,10 @@ Copyright 2017 The Vollkorn Project Authors (https://github.com/FAlthausen/Vollk
 Copyright (c) 2014, Indian Type Foundry (info@indiantypefoundry.com).
 
 Copyright 2015 The Courier Prime Project Authors (https://github.com/quoteunquoteapps/CourierPrime).
+
+Copyright 2024 The Geist Project Authors (https://github.com/vercel/geist-font).
+
+Copyright 2022 The Instrument Serif Project Authors (https://github.com/Instrument/instrument-serif).
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:
