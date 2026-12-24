@@ -265,7 +265,7 @@ html:root:root .app-shell {
 :root .app-shell .course-unit-list button, :root .app-shell .game-card {
   background: var(--raised); border-color: var(--line); border-radius: 16px;
 }
-:root .app-shell .bot-card.selected, :root .app-shell .bot-card[aria-pressed="true"] { border-color: var(--action); box-shadow: 0 0 0 1px var(--action), var(--glass-shine); }
+:root .app-shell .bot-card.selected, :root .app-shell .bot-card[aria-pressed="true"], :root .app-shell .engine-card.selected { border-color: var(--action); box-shadow: 0 0 0 1px var(--action), var(--glass-shine); }
 
 /* ---------- Board: solid material in a glass tray ---------- */
 :root .app-shell .board-wrap { padding: 10px; border-radius: 26px; }
@@ -345,9 +345,40 @@ html:root:root .app-shell {
 }
 
 /* ---------- Note cards (the coach's paper) keep dark ink in both themes ---------- */
-:root .app-shell :is(.coach-message, .opponent-description, .hint-message, .vision-mobile-hud) {
+:root .app-shell :is(.coach-message, .opponent-description, .vision-mobile-hud) {
   --ink: var(--note-ink); --ink-2: var(--note-ink); --muted: var(--note-muted); --text: var(--note-ink);
   --raised: #1a2a220d; --raised-2: #1a2a2217; --raised-3: #1a2a2221; --line: #1a2a221a; --line-strong: #1a2a2240;
   --glass-rim: #1a2a2224; --glass-shine: inset 0 1px 0 #ffffffb3; --action-text: #1a5f48; --coach-ink: #1a5f48;
   color: var(--note-ink);
 }
+
+/* Vision: the countdown overlay sits over the board, so it must hide the squares. */
+:root .app-shell .vision-board-overlay { background: color-mix(in srgb, var(--glass-solid) 94%, transparent); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); color: var(--ink); }
+
+/* ---------- Credit and About page ---------- */
+:root .app-shell .made-by { all: unset; cursor: pointer; margin-left: 10px; color: var(--muted); border-radius: 6px; }
+:root .app-shell .made-by:hover { color: var(--ink); }
+:root .app-shell .made-by:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+:root .app-shell .made-by-heart, :root .app-shell .nav-heart { color: #e5677a; }
+:root .app-shell .nav-heart { width: 22px; text-align: center; font-size: 17px; line-height: 1; }
+:root .app-shell .about-page { max-width: 920px; margin: 0 auto; display: grid; gap: 20px; }
+:root .app-shell .about-card {
+  padding: 28px; border-radius: 28px; background: var(--glass-fill); border: 1px solid var(--glass-rim);
+  box-shadow: var(--glass-shine), var(--glass-lift); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur);
+}
+:root .app-shell .about-card p:not(.eyebrow) { color: var(--ink-2); line-height: 1.6; margin-top: 10px; }
+:root .app-shell .about-hero h2 { font-family: var(--font-display); font-weight: 400; font-size: clamp(30px, 4vw, 46px); line-height: 1.05; margin-top: 6px; }
+:root .app-shell .about-hero p:not(.eyebrow) { font-size: 17px; max-width: 640px; }
+:root .app-shell .about-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+:root .app-shell .about-card h3 { font-size: 20px; margin-top: 6px; }
+:root .app-shell .about-links { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 8px; }
+:root .app-shell .about-links a {
+  display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 44px; padding: 0 16px;
+  border-radius: 14px; background: var(--raised); border: 1px solid var(--line); color: var(--ink); text-decoration: none; font-weight: 600;
+  transition: background .2s ease, transform .18s var(--spring);
+}
+:root .app-shell .about-links a:hover { background: var(--raised-2); transform: translateY(-1px); }
+:root .app-shell .about-links small { color: var(--muted); font-weight: 400; }
+@media (max-width: 1199px) { :root .app-shell .nav-about > span:last-child { display: none; } }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { :root .app-shell .about-card { background: var(--glass-solid); } }
+@media (prefers-reduced-transparency: reduce) { :root .app-shell .about-card { background: var(--glass-solid); -webkit-backdrop-filter: none; backdrop-filter: none; } }
