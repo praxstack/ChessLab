@@ -26,6 +26,7 @@ import {applyTheme} from './theme.js';
 import {usePens, PenToolbar} from './sensory/Pens.jsx';
 import {cue, followSetting, wakeOnFirstGesture} from './sensory/sounds.js';
 import './styles.css';
+import './glass.css';
 import {publicUrl} from './public-url.js';
 
 const defaults = settingDefaults;
