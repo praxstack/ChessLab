@@ -360,6 +360,7 @@ html:root:root .app-shell {
 :root .app-shell .made-by:hover { color: var(--ink); }
 :root .app-shell .made-by:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 :root .app-shell .made-by-heart, :root .app-shell .nav-heart { color: #e5677a; }
+:root .app-shell .nav-item > .nav-heart { display: inline-block; }
 :root .app-shell .nav-heart { width: 22px; text-align: center; font-size: 17px; line-height: 1; }
 :root .app-shell .about-page { max-width: 920px; margin: 0 auto; display: grid; gap: 20px; }
 :root .app-shell .about-card {

@@ -5,13 +5,13 @@ export function MadeBy({onOpen}) {
   return <button type="button" className="made-by" onClick={onOpen}>Made with <span className="made-by-heart" aria-label="love">♥</span> by Prax</button>;
 }
 
-export default function About() {
+export default function About({local = true}) {
   const links = visibleLinks();
   return <section className="about-page">
     <div className="about-card about-hero">
       <p className="eyebrow">About</p>
       <h2>A chess coach that explains the why.</h2>
-      <p>AskTheMove pairs engine facts with plain-language coaching. Play a bot, review your game, and see what you missed and why it mattered. It runs in your browser, and your games stay on your device.</p>
+      <p>AskTheMove pairs engine facts with plain-language coaching. Play a bot, review your game, and see what you missed and why it mattered. {local ? 'It runs in your browser, and your games stay on your device.' : 'Your games are saved to your account on this server.'}</p>
     </div>
     <div className="about-grid">
       <div className="about-card">
