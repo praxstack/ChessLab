@@ -23,7 +23,7 @@ export default function About() {
         <p className="eyebrow">Contact</p>
         <h3>Say hello</h3>
         <ul className="about-links">
-          {links.map(link => <li key={link.id}><a href={link.url} target={link.url.startsWith('mailto:') ? undefined : '_blank'} rel="noreferrer"><span>{link.label}</span><small>{link.handle}</small></a></li>)}
+          {links.map(link => <li key={link.id}><a href={link.url} target="_blank" rel="noreferrer"><span>{link.label}</span><small>{link.handle}</small></a></li>)}
         </ul>
       </div>
     </div>

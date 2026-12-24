@@ -1,13 +1,13 @@
 // Links for the About page and the footer credit.
-// A link with url: null is a placeholder still waiting for its address; it is not shown.
+// Only https links are shown (no email, by Prax's choice); a link without a real address is hidden.
 export const makerLinks = [
-  {id: 'github', label: 'GitHub', handle: 'praxstack', url: 'https://github.com/praxstack'},
-  {id: 'x-app', label: 'X', handle: '@AskTheMove', url: 'https://x.com/AskTheMove'},
-  {id: 'x-personal', label: 'X (Prax)', handle: '', url: null}, // PLACEHOLDER: Prax's personal X profile URL
-  {id: 'linkedin', label: 'LinkedIn', handle: '', url: null}, // PLACEHOLDER: Prax's LinkedIn profile URL
-  {id: 'email', label: 'Email', handle: 'prax@askthemove.online', url: 'mailto:prax@askthemove.online'},
+  {id: 'github', label: 'GitHub', handle: 'praxstack', url: 'https://github.com/praxstack/'},
+  {id: 'x-personal', label: 'X', handle: '@0xPraxLannister', url: 'https://x.com/0xPraxLannister'},
+  {id: 'linkedin', label: 'LinkedIn', handle: 'prakharshekhar', url: 'https://www.linkedin.com/in/prakharshekhar/'},
+  {id: 'portfolio', label: 'Portfolio', handle: 'prax-portfolio-one.vercel.app', url: 'https://prax-portfolio-one.vercel.app/'},
+  {id: 'x-app', label: 'AskTheMove on X', handle: '@AskTheMove', url: 'https://x.com/AskTheMove'},
 ];
 
 export function visibleLinks(links = makerLinks) {
-  return links.filter(link => typeof link.url === 'string' && /^(https:\/\/|mailto:)/.test(link.url));
+  return links.filter(link => typeof link.url === 'string' && /^https:\/\//.test(link.url));
 }
