@@ -1203,6 +1203,7 @@
 "2022-11-18":"3r1b1k/p4R2/2p4p/1p5N/2P2PR1/2K5/P7/3r4 w - - 0 1",
 "2022-12-13":"r5k1/5p2/rp4p1/3P1p1p/R1R4P/P5P1/5P2/6K1 w - - 0 1",
 "2022-12-14":"8/R7/6P1/1k6/4r3/4P1K1/p7/8 b - - 0 1",
+"2022-12-16":"1r3rk1/1q3nbp/3n4/pp1p1pBb/P2Pp3/1B5P/QP1NNPP1/2R1R2K b - - 0 1",
 "2022-12-19":"8/p1pn1Q1p/2q2b1k/5P2/2p5/1P1P3P/P1P5/2K3R1 w - - 0 28",
 "2022-12-22":"1k1r3r/p1p5/2P1b2p/4ppp1/QP6/PNbq4/5PPP/1RB2RK1 b - - 0 1",
 "2022-12-23":"1R4r1/3p1p1p/2pQpk2/8/2N1bP2/2P3np/1P5K/2B5 b - - 0 1",
@@ -2753,6 +2754,7 @@
 "2022-11-18":"Do You Have the Time?",
 "2022-12-13":"Wrong-footed Rook",
 "2022-12-14":"Major Piece Endgame Double Feature",
+"2022-12-16":"The Tactic is in the Details",
 "2022-12-19":"Robert's Birthday Checkmate Bash",
 "2022-12-22":"Magnetic Clearance",
 "2022-12-23":"A Long Way to Run",
@@ -3319,6 +3321,10 @@
 "2026-12-24":{
 "id":"wJ6mp",
 "fen":"rnb1r1k1/6p1/2p1pp1p/q2N4/1p1P4/2PB1NB1/1P1Q2PP/1K1R3R b - - 0 1"
+},
+"2026-12-25":{
+"id":"uy83z",
+"fen":"6k1/6b1/pp4R1/3Pp2p/1P2N2q/P2QBK2/7r/4R3 b - - 0 1"
 }
 }
 }
