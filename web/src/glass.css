@@ -43,11 +43,13 @@ html:root {
   --grid: transparent;
   --margin: transparent;
   --sq-light: #ece7da;
-  --sq-dark: #7c9888;
+  --sq-dark: #587364;
   --sq-ink: #2e4a3c;
+  --sq-dark-ink: #f4f1ea;
+  --sq-hi-ink: #14201a;
   --sq-hatch: transparent;
   --last-move: #e7d36a9e;
-  --select: #6fc7a566;
+  --select: #7fd0b080;
 
   --orb-1: #9fd9c1;
   --orb-2: #f3c99a;
@@ -88,7 +90,7 @@ html:root[data-theme="dark"] {
   --coach-ink: #a9ecd1;
   --focus: #9ee6c9;
   --sq-light: #e9e4d6;
-  --sq-dark: #6f8b7c;
+  --sq-dark: #587364;
   --sq-ink: #2e4a3c;
   --last-move: #e8d55a8f;
   --select: #9ee6c973;
@@ -130,7 +132,7 @@ html:root[data-theme="dark"] {
     --coach-ink: #a9ecd1;
     --focus: #9ee6c9;
     --sq-light: #e9e4d6;
-    --sq-dark: #6f8b7c;
+    --sq-dark: #587364;
     --sq-ink: #2e4a3c;
     --last-move: #e8d55a8f;
     --select: #9ee6c973;
@@ -276,11 +278,14 @@ html:root:root .app-shell {
 :root .app-shell .square:nth-child(57) { border-bottom-left-radius: 14px; }
 :root .app-shell .square:last-child { border-bottom-right-radius: 14px; }
 :root .app-shell[data-board-theme=book] .square.light { background: var(--sq-light); color: var(--sq-ink); }
-:root .app-shell[data-board-theme=book] .square.dark { background: var(--sq-dark); color: #f4f1ea; }
+:root .app-shell[data-board-theme=book] .square.dark { background: var(--sq-dark); color: var(--sq-dark-ink); }
+:root .app-shell[data-board-theme=book] .square.dark:is(.last-move, .selected) { color: var(--sq-hi-ink); }
+:root .app-shell[data-board-theme=book] .square.dark:is(.last-move, .selected) :is(.rank, .file) { color: var(--sq-hi-ink); }
+:root .app-shell[data-board-theme=book] .square.light :is(.rank, .file) { color: var(--sq-ink); }
+:root .app-shell[data-board-theme=book] .square.dark:not(.last-move):not(.selected) :is(.rank, .file) { color: var(--sq-dark-ink); }
 :root .app-shell[data-board-theme] .square.last-move { box-shadow: inset 0 0 0 100px var(--last-move); }
 :root .app-shell .rank, :root .app-shell .file { font-family: var(--font-ui); font-weight: 600; font-size: 11px; }
 :root .app-shell .piece { filter: drop-shadow(0 4px 3px #00000059); }
-:root .app-shell .piece.moving { transition-timing-function: var(--spring); }
 
 /* Player capsules and clocks */
 :root .app-shell .player-row, :root .app-shell .opponent-chip {
@@ -383,3 +388,64 @@ html:root:root .app-shell {
 @media (max-width: 1199px) { :root .app-shell .nav-about > span:last-child { display: none; } }
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { :root .app-shell .about-card { background: var(--glass-solid); } }
 @media (prefers-reduced-transparency: reduce) { :root .app-shell .about-card { background: var(--glass-solid); -webkit-backdrop-filter: none; backdrop-filter: none; } }
+
+/* ======================= Round 2 ======================= */
+
+/* Every board gets the glass tray, not only the Play board. */
+:root .app-shell .board:not(.board-wrap .board) {
+  box-shadow: 0 0 0 8px color-mix(in srgb, var(--raised-2) 85%, transparent), 0 0 0 9px var(--glass-rim), 0 22px 44px -18px #000000a6;
+  margin: 9px;
+  width: calc(100% - 18px);
+}
+
+/* More panels on glass: catalogues, lessons, sidebars, empty states. */
+:root .app-shell :is(.endgame-catalogue, .endgame-lesson, .explorer-results, .collection-sidebar, .empty-state, .rush-results) {
+  background: var(--glass-fill);
+  -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-rim); border-radius: 24px;
+  box-shadow: var(--glass-shine), var(--glass-lift);
+}
+:root .app-shell :is(.endgame-catalogue, .collection-sidebar) { padding: 16px; }
+:root .app-shell .empty-state { padding: 32px 28px; }
+:root .app-shell :is(.endgame-card, .opening-results button, .explorer-row, .training-history-list button, .rush-history-list button) {
+  border-radius: 16px; border-color: var(--line);
+}
+
+/* Coach panel: segmented tabs instead of an underline. */
+:root .app-shell .panel-tabs { height: auto; padding: 8px; gap: 4px; border-bottom: 1px solid var(--line); }
+:root .app-shell .panel-tabs button { height: 38px; border-radius: 999px; color: var(--muted); font-weight: 600; transition: background .2s ease, color .2s ease; }
+:root .app-shell .panel-tabs button:hover { color: var(--ink); background: var(--raised); }
+:root .app-shell .panel-tabs button.active { color: var(--ink); background: var(--raised-3); box-shadow: var(--glass-shine); }
+:root .app-shell .panel-tabs button.active:after { display: none; }
+
+/* Move list: clean rows, the current move lifts like a chip. */
+:root .app-shell .move-row { border-radius: 10px; font-family: var(--font-ui); }
+:root .app-shell .move-row:nth-child(even) { background: color-mix(in srgb, var(--raised) 60%, transparent); }
+:root .app-shell .move-row button { border-radius: 9px; font-weight: 500; }
+:root .app-shell .move-row button.selected-move { background: var(--raised-3); color: var(--ink); box-shadow: var(--glass-shine), 0 0 0 1px var(--action-line); }
+:root .app-shell .moves-heading { border-color: var(--line); }
+
+/* Transport: one glass capsule of round buttons. */
+:root .app-shell :is(.transport, .opening-transport, .training-transport) { background: transparent; border-color: var(--line); }
+:root .app-shell .transport button { height: 40px; border-radius: 999px; background: var(--raised); border: 1px solid var(--glass-rim); box-shadow: var(--glass-shine); transition: background .2s ease, transform .18s var(--spring); }
+:root .app-shell .transport button:hover:not(:disabled) { background: var(--raised-2); }
+:root .app-shell .transport button:active:not(:disabled) { transform: scale(.94); }
+
+/* Help buttons (Hint, Undo) and text buttons read as part of the glass. */
+:root .app-shell .help-buttons button { border-radius: 999px; }
+:root .app-shell .text-button { border-radius: 999px; }
+
+/* Smoother piece movement: a gentle glide with a tiny settle. */
+:root .app-shell .piece.moving { animation-timing-function: cubic-bezier(.22, 1.15, .36, 1); }
+@keyframes piece-land { 0% { transform: scale(1.06); } 100% { transform: none; } }
+:root .app-shell .square.last-move .piece:not(.moving) { animation: piece-land .22s cubic-bezier(.2, .8, .2, 1); }
+:root .app-shell .board .piece { will-change: transform; }
+@media (prefers-reduced-motion: reduce) { :root .app-shell .square.last-move .piece:not(.moving) { animation: none; } }
+
+/* Settings and other modals: glass sheet, pill tabs. */
+:root .modal .settings-tabs button { border-radius: 999px; }
+:root .modal-scrim { -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+/* No glass inside glass: an empty state inside a panel stays flat. */
+:root .app-shell :is(.library-page, .coach-panel, .training-panel, .course-section, .opening-catalogue, .endgame-catalogue, .welcome-panel) .empty-state {
+  background: transparent; border: 0; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none;
+}
