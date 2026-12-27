@@ -1426,6 +1426,7 @@
 "2025-12-04":"5qrk/pb5p/1p2pPp1/2rp2P1/3B3Q/P2n2N1/1P4PK/7R w - - 0 26",
 "2025-12-06":"2rr4/1b2R2N/6kp/4P1p1/pp1P4/q6P/B2Q1P2/6K1 w - - 0 31",
 "2025-12-11":"r5k1/1p3pp1/7p/bR6/Pn1Q3P/1P3P2/1BP2rq1/1K1R4 w - - 0 1",
+"2025-12-25":"6kq/4p3/3pPp1Q/2pP4/1pP5/1P6/P7/K7 w - - 0 1",
 "2025-12-29":"8/N1p5/p4r2/2k3r1/3Rp3/P1N1P2P/KP3q2/8 w - - 0 1",
 "2026-01-25":"8/p7/5p2/1PP2pk1/8/8/5P2/3K2b1 w - - 0 1",
 "2026-01-27":"1R6/8/1p2kN1K/4PpP1/8/p7/6r1/2r5 w - - 1 49",
@@ -1560,7 +1561,8 @@
 "2026-12-23":"2r5/1b2pq2/5p1K/b1p1p3/5p2/n1r1p3/1n4pp/R4B1k w - - 0 1",
 "2026-12-24":"rr4k1/2pbp1p1/4N1Rp/4BPP1/7q/p2P1p1n/2P2P2/1R5K w - - 0 1",
 "2026-12-25":"3N1bk1/7p/np1P3P/p4pP1/4p3/3P3q/P3QPb1/Q5K1 w - - 0 1",
-"2026-12-26":"r2qk1nr/pp3pbp/3p2p1/3P4/2PpPPb1/5NP1/PP2B2P/RN1QK2R b KQkq - 1 1"
+"2026-12-26":"r2qk1nr/pp3pbp/3p2p1/3P4/2PpPPb1/5NP1/PP2B2P/RN1QK2R b KQkq - 1 1",
+"2026-12-27":"r4r1k/1q1pNppp/bp1Q4/p1p1PN2/P1B1n3/1P1R4/5PPP/6K1 w - - 0 1"
 },
 "names":{
 "2007-05-13":"Just in Time...",
@@ -2985,6 +2987,7 @@
 "2025-12-04":"Outta My Way!",
 "2025-12-06":"Reeling in the Catch",
 "2025-12-11":"Dropped Call",
+"2025-12-25":"Run, Run, Rudolph! \ud83e\udd8c",
 "2025-12-29":"Find Your Center of Attention",
 "2026-01-25":"Fog Machine",
 "2026-01-27":"All Together Now",
@@ -3119,7 +3122,8 @@
 "2026-12-23":"Discover a Mate in 10 Jackpot \ud83e\udd29",
 "2026-12-24":"Mate in 11 Windmill & Chill",
 "2026-12-25":"Stairway to Mate in 12",
-"2026-12-26":"Slow Your Roll"
+"2026-12-26":"Slow Your Roll",
+"2026-12-27":"I Literally Don\u2019t Care \ud83d\ude0f"
 },
 "lichess":{
 "2026-10-28":{
