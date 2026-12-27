@@ -265,6 +265,7 @@
 "2010-08-29":"2bqrbk1/r4p2/p2p3p/PppPpP2/4Q2P/1PP3P1/2B1RP2/R5K1 w - - 0 1",
 "2010-09-05":"B4B2/1r3R2/1Nk5/n2N4/4Qq2/KR2n3/8/8 w KQkq - 0 1",
 "2010-09-15":"8/1r4pk/5n1p/4Bq2/1pQ2P2/P7/1P6/K5R1 w - - 0 1",
+"2010-09-17":"r3r1k1/1bq2ppp/ppp2n2/2b2N2/8/1P4P1/PBQ1PPBP/3R1RK1 w - - 0 1",
 "2010-09-27":"r5k1/5p1p/p1q2p2/1pb4N/8/P1Q2PP1/5P1P/3R2K1 b - - 0 1",
 "2010-09-28":"2r2k2/p4pbQ/4p3/1p3pqN/7R/P5P1/1P1rPP1P/5RK1 w - - 0 1",
 "2010-10-01":"8/8/3p4/4p2B/4P3/8/4K1kp/8 w KQkq - 0 1",
@@ -1826,6 +1827,7 @@
 "2010-08-29":"Simple Chess",
 "2010-09-05":"Mate in 1",
 "2010-09-15":"Displacing Pieces",
+"2010-09-17":"Breakthrough Moment",
 "2010-09-27":"Exposed",
 "2010-09-28":"Piece Rush",
 "2010-10-01":"Del Rio, 1750",
@@ -3347,6 +3349,10 @@
 "2026-12-26":{
 "id":"SzQDy",
 "fen":"r4rk1/p4ppp/p1N5/8/3Bn2P/1Pb2p1b/P1P5/R2K2R1 w - - 1 1"
+},
+"2026-12-27":{
+"id":"W6Rjw",
+"fen":"8/p1r5/1p3p2/2p3b1/3p2p1/4k1P1/PPP1BRKP/8 w - - 1 1"
 }
 }
 }
