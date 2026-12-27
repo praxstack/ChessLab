@@ -25,6 +25,12 @@ npm run build:app        # at the repo root
 cd desktop && npm start
 ```
 
+## Coach with an invite code
+
+The coach Worker answers the Mac app only when `app://askthemove` is in its `APP_ORIGINS`
+(`deploy/coach-worker/wrangler.toml`). Redeploy the Worker after changing it, and build the app with
+`VITE_COACH_URL` set. Without that, the coach works with the learner's own Claude key.
+
 ## Tests
 
 `npm test` checks the `app://` file server: paths stay inside the app folder, unknown pages fall back
