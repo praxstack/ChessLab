@@ -15,8 +15,8 @@ npm ci
 npm run dist:mac        # writes desktop/release/AskTheMove-<version>.dmg (universal: Apple silicon + Intel)
 ```
 
-The app is ad-hoc signed, not notarized. The first time, open it with right-click > Open (or
-System Settings > Privacy & Security > Open Anyway).
+It needs macOS 13 or later. The app is ad-hoc signed, not notarized, so macOS blocks the first open:
+go to System Settings > Privacy & Security and choose Open Anyway. That is needed once.
 
 ## Run it without packaging
 

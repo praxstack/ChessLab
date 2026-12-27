@@ -2,7 +2,7 @@
 // Everything stays on this Mac: games and settings live in the app's own storage.
 'use strict';
 const path = require('node:path');
-const { app, BrowserWindow, protocol, shell, Menu } = require('electron');
+const { app, BrowserWindow, nativeTheme, protocol, shell, Menu } = require('electron');
 const { loadHeaders, respond } = require('./serve.cjs');
 
 const SCHEME = 'app';
@@ -35,7 +35,7 @@ function createWindow() {
     minWidth: 380,
     minHeight: 560,
     title: 'AskTheMove',
-    backgroundColor: '#14171a',
+    backgroundColor: nativeTheme.shouldUseDarkColors ? '#14171a' : '#eef0ea',
     show: false,
     webPreferences: { contextIsolation: true, sandbox: true, nodeIntegration: false, spellcheck: false },
   });
