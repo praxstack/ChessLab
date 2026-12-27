@@ -1,0 +1,31 @@
+# AskTheMove for Mac
+
+The browser app (`web/`, built with `npm run build:app`) in its own Mac window. Electron serves the
+built files from an `app://askthemove` origin, so IndexedDB, the Stockfish Web Worker and WebAssembly
+work exactly as on the web, with the same content-security policy (`web/dist-app/headers.json`).
+Games and settings stay in the app's own storage on the Mac. Web links open in the default browser.
+
+## Build the DMG (on a Mac)
+
+```sh
+cd ~/Developer/ChessLab
+npm ci && npm run build:app
+cd desktop
+npm ci
+npm run dist:mac        # writes desktop/release/AskTheMove-<version>.dmg (universal: Apple silicon + Intel)
+```
+
+The app is ad-hoc signed, not notarized. The first time, open it with right-click > Open (or
+System Settings > Privacy & Security > Open Anyway).
+
+## Run it without packaging
+
+```sh
+npm run build:app        # at the repo root
+cd desktop && npm start
+```
+
+## Tests
+
+`npm test` checks the `app://` file server: paths stay inside the app folder, unknown pages fall back
+to `index.html`, and the hosted security headers carry over.
