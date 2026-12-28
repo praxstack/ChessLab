@@ -11,6 +11,7 @@ import positionRoutes from './routes/positions.js';
 import collectionRoutes from './routes/collections.js';
 import visionRoutes from './routes/vision.js';
 import courseRoutes from './routes/courses.js';
+import engineRoutes from './routes/engines.js';
 
 // Answers the app's /api/* requests in the browser with the same JSON and error statuses as
 // server/app.mjs. A request with no body is a GET, as api() in main.jsx sends it.
@@ -27,7 +28,7 @@ export function createLocalRouter({store, engine, coach, now = Date.now, opponen
   ctx.opponent = opponent;
   // Tests pass fetchText to answer Lichess study imports without the network.
   ctx.fetchText = fetchText;
-  const table = [statusRoutes, gameRoutes, reviewRoutes, coachRoutes, trainingRoutes, lessonRoutes, endgameRoutes, openingRoutes, positionRoutes, collectionRoutes, visionRoutes, courseRoutes]
+  const table = [statusRoutes, gameRoutes, reviewRoutes, coachRoutes, trainingRoutes, lessonRoutes, endgameRoutes, openingRoutes, positionRoutes, collectionRoutes, visionRoutes, courseRoutes, engineRoutes]
     .flatMap(area => area(ctx)).map(([method, pattern, handler]) => ({method, ...compile(pattern), handler}));
 
   // Returns {status, body}. Errors become {status, body: {error}} exactly as the server's error handler sends them.

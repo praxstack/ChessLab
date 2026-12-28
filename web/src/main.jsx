@@ -19,7 +19,7 @@ import PositionNotes from './PositionNotes.jsx';
 import BoardDrawingTools from './BoardDrawingTools.jsx';
 import CoachExplain from './CoachExplain.jsx';
 import {toggleMark} from '../../shared/board-marks.js';
-import {localApi, localExportFile} from './local/index.js';
+import {localApi, localExportFile, watchLocalEngine} from './local/index.js';
 import BackupRestore from './local/BackupRestore.jsx';
 import BrandMark from './BrandMark.jsx';
 import {applyTheme} from './theme.js';
@@ -112,19 +112,28 @@ function App() {
   async function refreshGames(){const sequence=accountSequence.current,request=++gamesSequence.current;const data=await api('/api/games');if(sequence===accountSequence.current&&request===gamesSequence.current)setGames(data.games);}
   useEffect(()=>{
     let alive=true;const accountSeq=accountSequence.current;
-    Promise.allSettled([api('/api/me'),api('/api/status'),api('/api/learn')]).then(async results=>{
+    Promise.allSettled([api('/api/me'),api('/api/learn')]).then(async results=>{
       if(!alive)return;
       if(results[0].status==='fulfilled'){if(accountSeq===accountSequence.current){const data=results[0].value;installUser(data.user);const installedSequence=accountSequence.current;setProgress(data.progress||{lessons:[],puzzles:[]});if(data.user){refreshGames().catch(()=>{});const id=localStorage.getItem('chesslab-game');if(id)try{const saved=await api(`/api/games/${id}`);if(alive&&installedSequence===accountSequence.current)adopt(saved.game,{restore:true});}catch{}}}}else setError(serverBackend?'Cannot reach the local server. Start it and refresh this page.':results[0].reason?.message||'This browser could not open your saved games. Refresh this page.');
-      if(results[1].status==='fulfilled')setStatus(results[1].value);
-      if(results[2].status==='fulfilled')setLearn(results[2].value);
+      if(results[1].status==='fulfilled')setLearn(results[1].value);
       if(alive)setBooting(false);
     });return()=>{alive=false;};
   },[]);
+  const [engineRevision,setEngineRevision]=useState(0);
+  useEffect(()=>{
+    if(!serverBackend)return watchLocalEngine(()=>setEngineRevision(n=>n+1));
+  },[]);
+  // Ignore late responses from the previous engine, including the initial boot requests.
   useEffect(()=>{
     let alive=true;
-    api('/api/bots').then(data=>{if(!alive)return;setCatalog(data);setSetup(current=>({...current,engineId:current.engineId||data.engines.find(engine=>engine.available)?.id||''}));}).catch(()=>{if(alive)setCatalogError('Bot roster could not load. Refresh to retry.');}).finally(()=>{if(alive)setCatalogPending(false);});
+    api('/api/status').then(data=>{if(alive)setStatus(data);}).catch(()=>{});
+    api('/api/bots').then(data=>{
+      if(!alive)return;
+      setCatalog(data);setCatalogError('');
+      setSetup(current=>({...current,engineId:current.engineId||data.engines.find(engine=>engine.available)?.id||''}));
+    }).catch(()=>{if(alive)setCatalogError('Bot roster could not load. Refresh to retry.');}).finally(()=>{if(alive)setCatalogPending(false);});
     return()=>{alive=false;};
-  },[]);
+  },[engineRevision]);
   useEffect(()=>{localStorage.setItem('chesslab-settings',JSON.stringify(settings));},[settings]);
   useEffect(()=>{applyTheme(settings.theme);},[settings.theme]);
   useEffect(()=>followSetting(settings.sound!==false),[settings.sound]);
@@ -153,7 +162,7 @@ function App() {
     const body={gameId:game.id,moves:ply?base:[],initialFen:game.initialFen,variant:game.variant,engineId:analysisScope==='review'?'stockfish19':settings.analysisEngine,movetime:Number(analysisScope==='review'?searchSettings.reviewStrength:searchSettings.movetime),lines:Number(settings.lines),threads:Number(searchSettings.threads),...(ply?{playedMove:history[ply-1]}:{})};
     const timer=setTimeout(()=>api('/api/analyze',body,controller.signal).then(data=>{if(seq===analysisSequence.current&&!controller.signal.aborted)setAnalysis(data);}).catch(err=>{if(err.name!=='AbortError'&&seq===analysisSequence.current)setAnalysisError(err.message);}).finally(()=>{if(seq===analysisSequence.current)setAnalyzing(false);}),220);
     return()=>{clearTimeout(timer);controller.abort();};
-  },[page,mode,game?.id,historyKey,ply,settings.movetime,settings.lines,settings.threads,settings.analysisEngine,settings.reviewStrength,settings.thinkingTime,analysisScope,analysisTick,cachedAnalysis,gameReport===undefined]);
+  },[page,mode,game?.id,historyKey,ply,settings.movetime,settings.lines,settings.threads,settings.analysisEngine,settings.reviewStrength,settings.thinkingTime,analysisScope,analysisTick,engineRevision,cachedAnalysis,gameReport===undefined]);
   useEffect(()=>{if(!game?.timeControl?.initialSeconds||game.result)return;const timer=setInterval(()=>setClockNow(Date.now()),250);return()=>clearInterval(timer);},[game?.id,game?.result,game?.timeControl?.initialSeconds]);
   useEffect(()=>{
     if(!user||!game||game.source!=='bot'||game.result||!game.timeControl?.initialSeconds)return;
@@ -169,7 +178,7 @@ function App() {
     let alive=true;const id=game.id,revision=game.revision,viewSeq=viewSequence.current;
     api(`/api/games/${id}/assist`,{revision}).then(data=>{if(!alive||gameRef.current?.id!==id||gameRef.current.revision!==revision)return;if(data.game){const next=mergePolledGame(gameRef.current,data.game);gameRef.current=next;setGame(next);if(next.result){if(viewSequence.current===viewSeq&&!reviewingRef.current)setMode('review');return;}}setHelp({...data,revision});}).catch(err=>{if(alive)setHelpError(err.message);});
     return()=>{alive=false;};
-  },[game?.id,game?.revision,isLive,busy,engineTurn]);
+  },[game?.id,game?.revision,isLive,busy,engineTurn,engineRevision]);
   useEffect(()=>{if(!game?.result||!user)return;let alive=true;const accountId=user.id;api('/api/me').then(data=>{if(!alive||userRef.current?.id!==accountId)return;setProgress(data.progress||{lessons:[],puzzles:[]});if(data.user?.id===accountId&&data.user.coachAi!==userRef.current.coachAi){const next={...userRef.current,coachAi:data.user.coachAi};userRef.current=next;setUser(next);}}).catch(()=>{});return()=>{alive=false;};},[game?.id,game?.result,user?.id]);
   useEffect(()=>{if(!autoplay)return;const timer=setInterval(()=>setPly(current=>{if(current>=history.length){setAutoplay(false);return current;}return current+1;}),Number(settings.pace));return()=>clearInterval(timer);},[autoplay,history.length,settings.pace]);
   useEffect(()=>{const key=e=>{if(e.defaultPrevented||page!=='play'||modal||['INPUT','TEXTAREA','SELECT'].includes(e.target.tagName))return;if(e.key==='ArrowLeft'){e.preventDefault();jump(ply-1);}if(e.key==='ArrowRight'){e.preventDefault();jump(ply+1);}if(e.key==='Home'){e.preventDefault();jump(0);}if(e.key==='End'){e.preventDefault();jump(history.length);}};window.addEventListener('keydown',key);return()=>window.removeEventListener('keydown',key);},[page,modal,ply,history.length]);
@@ -332,7 +341,7 @@ function App() {
   function selectPuzzle(item){exerciseSequence.current++;setPuzzle(item);setPuzzleMoves([]);setPuzzleComplete(false);setFeedback(null);}
   function changePage(next){setNotice('');if(next==='learn')setLesson(null);exerciseSequence.current++;viewSequence.current++;setPage(next);setSelected(null);setFeedback(null);setAutoplay(false);setShowBefore(false);if(next==='library'&&user)refreshGames().catch(err=>setError(err.message));}
   // The browser coach turns on or off when the learner saves a key or invite code in Settings.
-  function refreshCoach(){Promise.all([api('/api/status'),api('/api/me')]).then(([next,me])=>{setStatus(next);if(userRef.current&&me.user){const updated={...userRef.current,coachAi:me.user.coachAi};userRef.current=updated;setUser(updated);}}).catch(()=>{});}
+  function refreshCoach(){Promise.all([api('/api/status'),api('/api/me')]).then(([next,me])=>{setStatus(current=>current?{...current,coachAi:next.coachAi}:next);if(userRef.current&&me.user){const updated={...userRef.current,coachAi:me.user.coachAi};userRef.current=updated;setUser(updated);}}).catch(()=>{});}
   function setPreference(key,value){setSettings(current=>({...current,[key]:key==='coordinates'?(value===true||value==='true'):value}));}
   const lastSquares=last?[last.from,last.castle?.kingTo||last.to]:null;
   const candidates=analysis?.lines||[];
@@ -344,7 +353,7 @@ function App() {
   const note=branch?.question||'';
   const selectedBot=catalog.bots.find(bot=>bot.id===(game?game.botId:setup.botId));
   const selectedEngine=catalog.engines.find(engine=>engine.id===(game?game.engineId:setup.engineId));
-  const setupProps={bots:catalog.bots,engines:catalog.engines,pending:catalogPending,progress,...setup,onChange:patch=>setSetup(current=>({...current,...patch})),onStart:startGame,disabled:busy||booting,busy};
+  const setupProps={bots:catalog.bots,engines:catalog.engines,pending:catalogPending,progress,...setup,onChange:patch=>setSetup(current=>({...current,...patch})),onStart:startGame,disabled:busy||booting,busy,...(serverBackend?{}:{onEngines:()=>{setSettingsTab('engine');setModal('settings');}})};
 
   return <div className="app-shell" data-page={page} data-board-theme={settings.boardTheme}>
     <aside className="navigation"><a className="brand" href="#" aria-label="AskTheMove home" onClick={e=>{e.preventDefault();changePage('play');}}><span className="brand-mark"><BrandMark/></span><span>Ask<span className="brand-light">TheMove</span></span></a>
@@ -396,7 +405,7 @@ function App() {
     {modal==='import'&&<Modal title="Import a game" onClose={()=>setModal(null)} wide><p className="modal-intro">PGN brings in moves, comments and variations. A study file (.chesslab.json) restores the exact tree, questions and return point.</p><form onSubmit={importPgn}><label className="study-import-format">File format<select aria-label="Import format" value={importFormat} onChange={e=>setImportFormat(e.target.value)}><option value="pgn">Annotated PGN</option><option value="study">Study file (.chesslab.json)</option></select></label><label className="file-import">Choose a .pgn or .chesslab.json file<input type="file" accept=".pgn,.json,text/plain,application/json" onChange={async e=>{const file=e.target.files?.[0];if(file){if(file.size>900000){setError('Choose a file smaller than 900 KB.');return;}try{const text=await file.text();setImportFormat(file.name.toLowerCase().endsWith('.json')?'study':'pgn');setPgn(text);}catch{setError('The file could not be read. Your draft is unchanged.');}}}}/></label><label className="sr-only" htmlFor="pgn-input">{importFormat==='pgn'?'PGN text':'Study JSON'}</label><textarea id="pgn-input" className="pgn-input" value={pgn} onChange={e=>setPgn(e.target.value)} maxLength={900000} placeholder={importFormat==='pgn'?'[Event "My game"]\n\n1. e4 {My idea} e5 (1... c5) *':'Paste the contents of a .chesslab.json study file here'} required/>{error&&<p className="form-error" role="alert">{error}</p>}<button className="button primary full-width" disabled={busy||!pgn.trim()}>{busy?'Importing…':user?'Import & review':'Sign in to import'}<Icon name="arrow"/></button><p className="tiny-note">Imports create a separate saved game. Study files preserve exact metadata; PGN normalizes continued and empty variations and comment braces.</p></form></Modal>}
     {modal==='resign'&&<Modal title="Resign this game?" onClose={()=>setModal(null)}><p className="modal-intro">The game will end. You can still review every move and explore variations.</p><button className="button danger full-width" disabled={busy} onClick={resign}>Resign game</button><button className="button secondary full-width" onClick={()=>setModal(null)}>Keep playing</button></Modal>}
     {promotion&&<Modal title="Choose your promotion" onClose={()=>setPromotion(null)}><p className="modal-intro">Your pawn reached the last rank. Choose a piece.</p><div className="promotion-options">{['q','r','b','n'].map(type=><button key={type} aria-label={`Promote to ${{q:'queen',r:'rook',b:'bishop',n:'knight'}[type]}`} onClick={()=>{const value=promotion.from+promotion.to+type;setPromotion(null);submitMove(value);}}><Piece type={type} color={chess.turn()}/><span>{{q:'Queen',r:'Rook',b:'Bishop',n:'Knight'}[type]}</span></button>)}</div></Modal>}
-    {modal==='settings'&&<Modal title="Settings" wide onClose={()=>setModal(null)}><Settings settings={settings} tab={settingsTab} onTab={setSettingsTab} onChange={setPreference} engines={catalog.engines} local={!serverBackend} onCoachChange={refreshCoach}/>{!serverBackend&&<BackupRestore canRestore={status?.storage==='indexeddb'} settings={settings} onRestored={restored=>{if(restored)localStorage.setItem('chesslab-settings',JSON.stringify(restored));localStorage.removeItem('chesslab-game');window.location.reload();}}/>}</Modal>}
+    {modal==='settings'&&<Modal title="Settings" wide onClose={()=>setModal(null)}><Settings settings={settings} tab={settingsTab} onTab={setSettingsTab} onChange={setPreference} engines={catalog.engines} local={!serverBackend} onCoachChange={refreshCoach} request={serverBackend?undefined:api}/>{!serverBackend&&<BackupRestore canRestore={status?.storage==='indexeddb'} settings={settings} onRestored={restored=>{if(restored)localStorage.setItem('chesslab-settings',JSON.stringify(restored));localStorage.removeItem('chesslab-game');window.location.reload();}}/>}</Modal>}
   </div>;
 }
 createRoot(document.getElementById('root')).render(<App/>);

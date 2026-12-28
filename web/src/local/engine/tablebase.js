@@ -102,6 +102,10 @@ export function createTablebase({fetch: get = (...args) => globalThis.fetch(...a
 export function withTablebase(engine, tablebase) {
   return {
     ...engine,
+    // Keep the same tablebase (and its cache) in front of the pinned worker.
+    ...(engine.withEngine && {
+      withEngine: work => engine.withEngine(pinned => work(withTablebase(pinned, tablebase))),
+    }),
     status: () => engine.status(),
     stop: () => engine.stop(),
     async analyze(input) {
