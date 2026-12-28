@@ -1104,6 +1104,7 @@
 "2021-08-24":"8/8/2k5/rR5p/2P2Pp1/1K4P1/8/8 b - - 0 1",
 "2021-08-27":"7k/b5pp/P1p2r2/4p3/6P1/2B2b1K/2BP3P/R7 b - - 0 1",
 "2021-09-06":"3rb3/5pk1/2n1pn1p/rp3Pp1/6P1/1P2B2P/2R3BK/R3N3 w - - 0 1",
+"2021-09-16":"r2qrbk1/1ppb1p1p/p1np1np1/4p1B1/B2PP3/2P2N1P/PP3PP1/RN1QR1K1 w - - 0 1",
 "2021-09-18":"r1b1Rbk1/1p3r1p/pnp2Pp1/6Bp/2B4P/P4NP1/8/3K4 w - - 0 1",
 "2021-09-24":"4rb2/p4Qnk/1qp5/3n1NPp/4r3/P3P3/1P4RP/2B3K1 w - - 0 1",
 "2021-09-25":"1k2r3/ppp2Npp/8/5Q2/3B2n1/3Pp2b/PPP3qP/1K1R1R2 b - - 0 1",
@@ -1565,7 +1566,8 @@
 "2026-12-24":"rr4k1/2pbp1p1/4N1Rp/4BPP1/7q/p2P1p1n/2P2P2/1R5K w - - 0 1",
 "2026-12-25":"3N1bk1/7p/np1P3P/p4pP1/4p3/3P3q/P3QPb1/Q5K1 w - - 0 1",
 "2026-12-26":"r2qk1nr/pp3pbp/3p2p1/3P4/2PpPPb1/5NP1/PP2B2P/RN1QK2R b KQkq - 1 1",
-"2026-12-27":"r4r1k/1q1pNppp/bp1Q4/p1p1PN2/P1B1n3/1P1R4/5PPP/6K1 w - - 0 1"
+"2026-12-27":"r4r1k/1q1pNppp/bp1Q4/p1p1PN2/P1B1n3/1P1R4/5PPP/6K1 w - - 0 1",
+"2026-12-28":"8/8/p1q2rkp/4p3/1P4P1/P1p1PN1P/Q5PK/3r4 w - - 0 1"
 },
 "names":{
 "2007-05-13":"Just in Time...",
@@ -2670,6 +2672,7 @@
 "2021-08-24":"Breaking Down the Barriers",
 "2021-08-27":"Tight Squeeze",
 "2021-09-06":"Disconnecting Connection",
+"2021-09-16":"Clockwork",
 "2021-09-18":"Reaching the Finish Line",
 "2021-09-24":"Infiltration",
 "2021-09-25":"Bringing Home the Point",
@@ -3129,7 +3132,8 @@
 "2026-12-24":"Mate in 11 Windmill & Chill",
 "2026-12-25":"Stairway to Mate in 12",
 "2026-12-26":"Slow Your Roll",
-"2026-12-27":"I Literally Don\u2019t Care \ud83d\ude0f"
+"2026-12-27":"I Literally Don\u2019t Care \ud83d\ude0f",
+"2026-12-28":"Long Shadow"
 },
 "lichess":{
 "2026-10-28":{
