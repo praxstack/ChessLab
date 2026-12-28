@@ -75,7 +75,7 @@ export default function EnginePicker({request}) {
             {engines.map(entry => {
               const inUse = entry.id === data.current?.id, coming = entry.id === switching?.id;
               return <button type="button" role="listitem" key={entry.id} className={`engine-card ${inUse ? 'selected' : ''}`} disabled={Boolean(entry.cantRun) || inUse || coming} onClick={() => choose(entry)}>
-                <span><strong>{entry.name}</strong><small>{entry.cantRun || `${entry.size}${entry.heavy ? ' · big download, needs a strong device' : ''}${entry.neural ? ' · human move model' : ''}${entry.memory ? ` · about ${entry.memory} of memory` : ''}${inUse ? ' · in use' : coming ? ' · starting' : ''}`}</small></span>
+                <span><strong>{entry.name}</strong><small>{entry.cantRun || `${entry.size}${entry.heavy ? ' · big download, needs a strong device' : ''}${entry.neural ? ' · human move model' : ''}${entry.memory ? ` · memory: ${entry.memory}` : ''}${inUse ? ' · in use' : coming ? ' · starting' : ''}`}</small></span>
                 <span className={`availability-dot ${inUse ? 'available' : ''}`}/>
               </button>;
             })}
