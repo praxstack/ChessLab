@@ -162,7 +162,7 @@ function App() {
     const body={gameId:game.id,moves:ply?base:[],initialFen:game.initialFen,variant:game.variant,engineId:analysisScope==='review'?'stockfish19':settings.analysisEngine,movetime:Number(analysisScope==='review'?searchSettings.reviewStrength:searchSettings.movetime),lines:Number(settings.lines),threads:Number(searchSettings.threads),...(ply?{playedMove:history[ply-1]}:{})};
     const timer=setTimeout(()=>api('/api/analyze',body,controller.signal).then(data=>{if(seq===analysisSequence.current&&!controller.signal.aborted)setAnalysis(data);}).catch(err=>{if(err.name!=='AbortError'&&seq===analysisSequence.current)setAnalysisError(err.message);}).finally(()=>{if(seq===analysisSequence.current)setAnalyzing(false);}),220);
     return()=>{clearTimeout(timer);controller.abort();};
-  },[page,mode,game?.id,historyKey,ply,settings.movetime,settings.lines,settings.threads,settings.analysisEngine,settings.reviewStrength,settings.thinkingTime,analysisScope,analysisTick,cachedAnalysis,gameReport===undefined]);
+  },[page,mode,game?.id,historyKey,ply,settings.movetime,settings.lines,settings.threads,settings.analysisEngine,settings.reviewStrength,settings.thinkingTime,analysisScope,analysisTick,engineRevision,cachedAnalysis,gameReport===undefined]);
   useEffect(()=>{if(!game?.timeControl?.initialSeconds||game.result)return;const timer=setInterval(()=>setClockNow(Date.now()),250);return()=>clearInterval(timer);},[game?.id,game?.result,game?.timeControl?.initialSeconds]);
   useEffect(()=>{
     if(!user||!game||game.source!=='bot'||game.result||!game.timeControl?.initialSeconds)return;
@@ -178,7 +178,7 @@ function App() {
     let alive=true;const id=game.id,revision=game.revision,viewSeq=viewSequence.current;
     api(`/api/games/${id}/assist`,{revision}).then(data=>{if(!alive||gameRef.current?.id!==id||gameRef.current.revision!==revision)return;if(data.game){const next=mergePolledGame(gameRef.current,data.game);gameRef.current=next;setGame(next);if(next.result){if(viewSequence.current===viewSeq&&!reviewingRef.current)setMode('review');return;}}setHelp({...data,revision});}).catch(err=>{if(alive)setHelpError(err.message);});
     return()=>{alive=false;};
-  },[game?.id,game?.revision,isLive,busy,engineTurn]);
+  },[game?.id,game?.revision,isLive,busy,engineTurn,engineRevision]);
   useEffect(()=>{if(!game?.result||!user)return;let alive=true;const accountId=user.id;api('/api/me').then(data=>{if(!alive||userRef.current?.id!==accountId)return;setProgress(data.progress||{lessons:[],puzzles:[]});if(data.user?.id===accountId&&data.user.coachAi!==userRef.current.coachAi){const next={...userRef.current,coachAi:data.user.coachAi};userRef.current=next;setUser(next);}}).catch(()=>{});return()=>{alive=false;};},[game?.id,game?.result,user?.id]);
   useEffect(()=>{if(!autoplay)return;const timer=setInterval(()=>setPly(current=>{if(current>=history.length){setAutoplay(false);return current;}return current+1;}),Number(settings.pace));return()=>clearInterval(timer);},[autoplay,history.length,settings.pace]);
   useEffect(()=>{const key=e=>{if(e.defaultPrevented||page!=='play'||modal||['INPUT','TEXTAREA','SELECT'].includes(e.target.tagName))return;if(e.key==='ArrowLeft'){e.preventDefault();jump(ply-1);}if(e.key==='ArrowRight'){e.preventDefault();jump(ply+1);}if(e.key==='Home'){e.preventDefault();jump(0);}if(e.key==='End'){e.preventDefault();jump(history.length);}};window.addEventListener('keydown',key);return()=>window.removeEventListener('keydown',key);},[page,modal,ply,history.length]);
