@@ -89,8 +89,8 @@ export function appManifest(base = '/') {
     start_url: base,
     scope: base,
     display: 'standalone',
-    background_color: '#fbfaf4',
-    theme_color: '#fbfaf4',
+    background_color: '#eef1ec',
+    theme_color: '#eef1ec',
     icons: [
       {src: `${base}favicon.svg`, sizes: 'any', type: 'image/svg+xml'},
       {src: `${base}icon-192.png`, sizes: '192x192', type: 'image/png'},

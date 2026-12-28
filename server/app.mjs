@@ -18,6 +18,7 @@ import {curriculumCatalog} from './curriculum.mjs';
 import {createCourseProgress} from './course-progress.mjs';
 import {installCollections} from './game-collections.mjs';
 import {installVision} from './vision-training.mjs';
+import {installCourses} from './course-routes.mjs';
 import {endgames,endgameById} from './endgames.mjs';
 import {validateStudy,readAnnotatedPgn,writeAnnotatedPgn,portableStudy,readPortableStudy} from './study-format.mjs';
 import {hostingGuard} from './hosting.mjs';
@@ -89,7 +90,9 @@ export function createApp({databasePath = process.env.CHESSLAB_DB || resolve('da
   next();
  });
  app.use(['/api/import','/api/import-study','/api/games/:id/study'],express.json({limit:'1mb',strict:true}));
- app.use(express.json({limit:'256kb',strict:true}));
+ // Course creation and import get their larger parser in course-routes.mjs, after sign-in.
+ const generalJson=express.json({limit:'256kb',strict:true});
+ app.use((req,res,next)=>req.method==='POST'&&['/api/courses','/api/courses/import'].includes(req.path)?next():generalJson(req,res,next));
  app.use('/api',(req,res,next)=>{
   if (req.body && (Array.isArray(req.body) || typeof req.body !== 'object')) return res.status(400).json({error:'Expected a JSON object.'});
   req.body ??= {};
@@ -162,6 +165,7 @@ export function createApp({databasePath = process.env.CHESSLAB_DB || resolve('da
  app.use('/api',requireUser);
  installCollections(app,db);
  installVision(app,db,nowMs);
+ installCourses(app,db,{nowMs});
  const owned = (req) => {
   const row = db.prepare('SELECT data FROM games WHERE id=? AND user_id=?').get(req.params.id,req.user.id);
   if (!row) fail(404,'This saved game was not found.'); return JSON.parse(row.data);

@@ -6,7 +6,7 @@
   try { theme = JSON.parse(localStorage.getItem('chesslab-settings') || '{}').theme; } catch (e) { theme = null; }
   if (theme !== 'light' && theme !== 'dark') return;
   document.documentElement.setAttribute('data-theme', theme);
-  var color = theme === 'dark' ? '#1a2420' : '#fbfaf4';
+  var color = theme === 'dark' ? '#0d1512' : '#eef1ec';
   var metas = document.querySelectorAll('meta[name="theme-color"]');
   for (var i = 0; i < metas.length; i++) metas[i].setAttribute('content', color);
 })();

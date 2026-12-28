@@ -211,3 +211,13 @@ test('the Worker does no chess work: the largest evidence is checked in well und
   for (let i = 0; i < 200; i++) bundleFromWire(wire, true);
   assert.ok((performance.now() - started) / 200 < 1, 'about 0.1 ms is expected; 1 ms leaves room for slow machines');
 });
+
+test('the shipped config lets the Mac app call the coach', async () => {
+  const {readFile} = await import('node:fs/promises');
+  const config = await readFile(new URL('./wrangler.toml', import.meta.url), 'utf8');
+  const origins = /^APP_ORIGINS = "([^"]*)"$/m.exec(config)[1];
+  const request = new Request('https://coach.example.workers.dev/explain', {method: 'OPTIONS', headers: {origin: 'app://askthemove'}});
+  const answer = await handle(request, {APP_ORIGINS: origins});
+  assert.equal(answer.status, 204);
+  assert.equal(answer.headers.get('access-control-allow-origin'), 'app://askthemove');
+});
