@@ -211,3 +211,57 @@ for (const remembered of [false, true]) {
     assert.equal(updates.length, 2);
   });
 }
+
+for (const wholeGame of [false, true]) {
+  test(`${wholeGame ? 'whole-game review' : 'position analysis'} keeps both searches on the same engine across a switch`, async () => {
+    const {engine, made} = setup();
+    await engine.use('maia1-1500');
+    const [old, next] = made, searches = [], probes = [];
+    for (const worker of made) {
+      worker.analyze = async ({moves}) => {
+        searches.push([worker.id, worker.closed]);
+        const bestmove = moves.length ? 'e7e5' : 'e2e4';
+        if (!moves.length) next.release(); // Adoption runs before the second search is queued.
+        return {engine: worker.id, bestmove, lines: [{moves: [bestmove], score: {type: 'cp', value: worker === old ? 10 : -300}}]};
+      };
+    }
+    const tablebase = {async analyze({moves}) { probes.push(moves.length); return null; }};
+    const {router} = fixture({engine: withTablebase(engine, tablebase)});
+    let analysis;
+    if (wholeGame) {
+      const {game} = await router.request('/api/import', {pgn: '1. e4 e5 *'});
+      const {review} = await router.request(`/api/games/${game.id}/review`, {revision: game.revision, after: 0});
+      analysis = review.entries[0].analysis;
+    } else {
+      analysis = await router.request('/api/analyze', {moves: [], playedMove: 'e2e4'});
+    }
+    assert.deepEqual(searches, [[BUNDLED_ID, false], [BUNDLED_ID, false]]);
+    assert.deepEqual(probes, [0, 1]);
+    assert.equal(analysis.played.afterScore.value, 10);
+    assert.equal(old.closed, true);
+    assert.equal((await engine.bestMove({})).engine, next.id);
+  });
+}
+
+test('a retired worker waits for the last pin, even when the work rejects, and then drains its queue', async () => {
+  const {engine, made} = setup();
+  const first = Promise.withResolvers(), second = Promise.withResolvers(), idle = Promise.withResolvers();
+  const old = made[0];
+  let draining = false;
+  old.idle = () => { draining = true; return idle.promise; };
+  const a = engine.withEngine(() => first.promise), b = engine.withEngine(() => second.promise);
+  await engine.use('maia1-1500');
+  made[1].release();
+  await tick();
+  assert.equal((await engine.bestMove({})).engine, 'maia1-1500');
+  first.resolve();
+  await a;
+  assert.equal(draining, false);
+  second.reject(new Error('Analysis canceled'));
+  await assert.rejects(b, /Analysis canceled/);
+  assert.equal(draining, true);
+  assert.equal(old.closed, false);
+  idle.resolve();
+  await tick();
+  assert.equal(old.closed, true);
+});

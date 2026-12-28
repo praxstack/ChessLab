@@ -6,8 +6,8 @@ import {startWorker, isCancel, isSaved} from '../../../../site/public/assets/eng
 // One engine seam (design.md seam 5) that can swap the engine behind it. The bundled Stockfish 19
 // Lite serves from the first request; use(id) downloads another catalog engine in the background
 // (through the puzzle board's loader, so the files are kept on the device for 30 days) and, once
-// it answers, every later search goes to it. The engine being replaced finishes the search it is
-// on, then closes. A failed or stopped download leaves the engine in use untouched.
+// it answers, new work goes to it. The engine being replaced finishes queued searches and any
+// pinned analyses, then closes. A failed or stopped download leaves the engine in use untouched.
 // The choice is remembered in localStorage, so the next visit starts it from the device.
 export const PICK_KEY = 'chesslab-engine';
 export const TRYING_KEY = 'chesslab-engine-trying'; // the engine that was starting; still set after a reload means it took the tab down
@@ -35,7 +35,7 @@ export function createSwitchableEngine({
 } = {}) {
   const entry = id => engines.find(e => e.id === id);
   const listeners = new Set();
-  let active = {id: BUNDLED_ID, engine: createBundled()};
+  let active = {id: BUNDLED_ID, engine: createBundled(), pins: 0};
   let next = null; // {id, engine, aborter}: the engine downloading or starting
   let progress = null; // what the loader last reported for `next`: {phase, got, total, fromDevice, checking}
   let failed = null; // {id, error} when the last switch didn't make it, until the next switch
@@ -45,6 +45,18 @@ export function createSwitchableEngine({
   const remembered = () => read(PICK_KEY);
   const remember = id => write(PICK_KEY, id === BUNDLED_ID ? '' : id);
 
+  // An idle queue between the two searches of a grade does not mean the worker can close.
+  function closeIfRetired(slot) {
+    if (slot !== active && !slot.pins) slot.engine.idle().then(() => slot.engine.close());
+  }
+
+  async function withEngine(work) {
+    const slot = active;
+    slot.pins++;
+    try { return await work(slot.engine); }
+    finally { slot.pins--; closeIfRetired(slot); }
+  }
+
   function adopt(ready) {
     const old = active;
     active = ready;
@@ -52,7 +64,7 @@ export function createSwitchableEngine({
     progress = null;
     remember(ready.id);
     write(TRYING_KEY, '');
-    old.engine.idle().then(() => old.engine.close());
+    closeIfRetired(old);
     for (const listener of listeners) listener();
   }
 
@@ -83,7 +95,7 @@ export function createSwitchableEngine({
     progress = {phase: 'start'};
     write(TRYING_KEY, id === BUNDLED_ID ? '' : id);
     engine.ready().then(() => {
-      if (next?.engine === engine) adopt({id, engine});
+      if (next?.engine === engine) adopt({id, engine, pins: 0});
     }, error => {
       if (next?.engine !== engine) return;
       next = null;
@@ -140,6 +152,7 @@ export function createSwitchableEngine({
       // The catalog's name ("Maia-1 1500") is what the app shows; `version` keeps what the engine itself said.
       return {...status, label: current?.name || status.name, humanLike: Boolean(current?.neural)};
     },
+    withEngine,
     analyze: input => active.engine.analyze(input),
     bestMove: input => active.engine.bestMove(input),
     stop() { active.engine.stop(); },

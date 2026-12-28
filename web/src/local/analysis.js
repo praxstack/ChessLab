@@ -46,7 +46,12 @@ async function search(engine, {moves, initialFen, variant, board, movetime, line
   return {name: raw.engine || raw.name || 'Stockfish', bestmove, lines: ordered.slice(0, lines || 1), tablebaseHits: raw.tablebaseHits || 0};
 }
 
-export async function analyzePosition(engine, input, {signal} = {}) {
+export async function analyzePosition(engine, input, options) {
+  const analyze = pinned => analyzeWithEngine(pinned, input, options);
+  return engine.withEngine ? engine.withEngine(analyze) : analyze(engine);
+}
+
+async function analyzeWithEngine(engine, input, {signal} = {}) {
   if (!input || typeof input !== 'object' || Array.isArray(input)) throw failure('Provide an analysis request object.');
   const moves = Array.isArray(input.moves) ? [...input.moves] : input.moves;
   const initialFen = input.initialFen ?? null;
