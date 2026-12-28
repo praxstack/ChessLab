@@ -10,7 +10,7 @@ const browserBuild = import.meta.env.VITE_BACKEND === 'local';
 export {settingDefaults} from './settings-state.js';
 export function SettingSelect({label,value,onChange,options}) {const id=React.useId();return <div className="setting-row"><label htmlFor={id}>{label}</label><select id={id} value={value} onChange={e=>onChange(e.target.value)}>{options.map(option=><option key={option.value} value={option.value} disabled={option.disabled}>{option.label}</option>)}</select></div>;}
 export function SettingToggle({label,value,onChange}){return <div className="setting-row"><span>{label}</span><button type="button" className={`toggle ${value?'on':''}`} role="switch" aria-checked={!!value} aria-label={label} onClick={onChange}><span/></button></div>;}
-export default function Settings({settings,tab,onTab,onChange,engines,local=false,onCoachChange,request,onEngineChange}) {
+export default function Settings({settings,tab,onTab,onChange,engines,local=false,onCoachChange,request}) {
  const select=(key,label,options,numeric=false)=><SettingSelect label={label} value={settings[key]} onChange={value=>onChange(key,numeric?Number(value):value)} options={options.map(([value,label,disabled])=>({value,label,disabled}))}/>;
  const toggle=(key,label)=><SettingToggle label={label} value={settings[key]} onChange={()=>onChange(key,!settings[key])}/>;
  const available=id=>engines.some(e=>e.id===id&&e.available);
@@ -35,7 +35,7 @@ export default function Settings({settings,tab,onTab,onChange,engines,local=fals
   {select('thinkingTime','Thinking time',thinkingTimes,true)}
   {select('lines','Lines shown',[1,2,3,4,5].map(n=>[n,String(n)]),true)}
   <p className="tiny-note">The engine runs in this browser. Thinking time applies to analysis, game review and hints. Quick suits phones; Deep is stronger but slower. Opponent strength is set separately in Game Options.</p>
-  <h3>Which engine</h3>{request&&<EnginePicker request={request} onChange={onEngineChange}/>}
+  <h3>Which engine</h3>{request&&<EnginePicker request={request}/>}
  </>:<>
   <h3>Game review</h3><SettingSelect label="Engine" value="stockfish" onChange={()=>{}} options={[{value:'stockfish',label:'Stockfish'}]}/>
   {select('reviewStrength','Strength',[[1000,'Fast (~1 sec)'],[5000,'Standard (~5 sec)'],[20000,'Deep (~20 sec)'],[90000,'Maximum (~1 min 30 sec)']],true)}

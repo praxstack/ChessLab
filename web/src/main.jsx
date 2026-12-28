@@ -1,4 +1,4 @@
-import React, {useCallback, useEffect, useMemo, useRef, useState} from 'react';
+import React, {useEffect, useMemo, useRef, useState} from 'react';
 import {createRoot} from 'react-dom/client';
 import Board, {Piece} from './Board.jsx';
 import BotSetup, {BotAvatar, Medal, assistanceDefaults} from './BotSetup.jsx';
@@ -19,7 +19,7 @@ import PositionNotes from './PositionNotes.jsx';
 import BoardDrawingTools from './BoardDrawingTools.jsx';
 import CoachExplain from './CoachExplain.jsx';
 import {toggleMark} from '../../shared/board-marks.js';
-import {localApi, localExportFile} from './local/index.js';
+import {localApi, localExportFile, watchLocalEngine} from './local/index.js';
 import BackupRestore from './local/BackupRestore.jsx';
 import BrandMark from './BrandMark.jsx';
 import {applyTheme} from './theme.js';
@@ -112,19 +112,28 @@ function App() {
   async function refreshGames(){const sequence=accountSequence.current,request=++gamesSequence.current;const data=await api('/api/games');if(sequence===accountSequence.current&&request===gamesSequence.current)setGames(data.games);}
   useEffect(()=>{
     let alive=true;const accountSeq=accountSequence.current;
-    Promise.allSettled([api('/api/me'),api('/api/status'),api('/api/learn')]).then(async results=>{
+    Promise.allSettled([api('/api/me'),api('/api/learn')]).then(async results=>{
       if(!alive)return;
       if(results[0].status==='fulfilled'){if(accountSeq===accountSequence.current){const data=results[0].value;installUser(data.user);const installedSequence=accountSequence.current;setProgress(data.progress||{lessons:[],puzzles:[]});if(data.user){refreshGames().catch(()=>{});const id=localStorage.getItem('chesslab-game');if(id)try{const saved=await api(`/api/games/${id}`);if(alive&&installedSequence===accountSequence.current)adopt(saved.game,{restore:true});}catch{}}}}else setError(serverBackend?'Cannot reach the local server. Start it and refresh this page.':results[0].reason?.message||'This browser could not open your saved games. Refresh this page.');
-      if(results[1].status==='fulfilled')setStatus(results[1].value);
-      if(results[2].status==='fulfilled')setLearn(results[2].value);
+      if(results[1].status==='fulfilled')setLearn(results[1].value);
       if(alive)setBooting(false);
     });return()=>{alive=false;};
   },[]);
-  const catalogAlive=useRef(true);
-  const refreshCatalog=useCallback(()=>api('/api/bots').then(data=>{if(!catalogAlive.current)return;setCatalog(data);setSetup(current=>({...current,engineId:current.engineId||data.engines.find(engine=>engine.available)?.id||''}));}).catch(()=>{if(catalogAlive.current)setCatalogError('Bot roster could not load. Refresh to retry.');}).finally(()=>{if(catalogAlive.current)setCatalogPending(false);}),[]);
-  useEffect(()=>{catalogAlive.current=true;refreshCatalog();return()=>{catalogAlive.current=false;};},[refreshCatalog]);
-  // Another engine chosen in Settings: the roster names it, and the header's engine status follows.
-  const engineChanged=useCallback(()=>{refreshCatalog();api('/api/status').then(setStatus).catch(()=>{});},[refreshCatalog]);
+  const [engineRevision,setEngineRevision]=useState(0);
+  useEffect(()=>{
+    if(!serverBackend)return watchLocalEngine(()=>setEngineRevision(n=>n+1));
+  },[]);
+  // Ignore late responses from the previous engine, including the initial boot requests.
+  useEffect(()=>{
+    let alive=true;
+    api('/api/status').then(data=>{if(alive)setStatus(data);}).catch(()=>{});
+    api('/api/bots').then(data=>{
+      if(!alive)return;
+      setCatalog(data);setCatalogError('');
+      setSetup(current=>({...current,engineId:current.engineId||data.engines.find(engine=>engine.available)?.id||''}));
+    }).catch(()=>{if(alive)setCatalogError('Bot roster could not load. Refresh to retry.');}).finally(()=>{if(alive)setCatalogPending(false);});
+    return()=>{alive=false;};
+  },[engineRevision]);
   useEffect(()=>{localStorage.setItem('chesslab-settings',JSON.stringify(settings));},[settings]);
   useEffect(()=>{applyTheme(settings.theme);},[settings.theme]);
   useEffect(()=>followSetting(settings.sound!==false),[settings.sound]);
@@ -332,7 +341,7 @@ function App() {
   function selectPuzzle(item){exerciseSequence.current++;setPuzzle(item);setPuzzleMoves([]);setPuzzleComplete(false);setFeedback(null);}
   function changePage(next){setNotice('');if(next==='learn')setLesson(null);exerciseSequence.current++;viewSequence.current++;setPage(next);setSelected(null);setFeedback(null);setAutoplay(false);setShowBefore(false);if(next==='library'&&user)refreshGames().catch(err=>setError(err.message));}
   // The browser coach turns on or off when the learner saves a key or invite code in Settings.
-  function refreshCoach(){Promise.all([api('/api/status'),api('/api/me')]).then(([next,me])=>{setStatus(next);if(userRef.current&&me.user){const updated={...userRef.current,coachAi:me.user.coachAi};userRef.current=updated;setUser(updated);}}).catch(()=>{});}
+  function refreshCoach(){Promise.all([api('/api/status'),api('/api/me')]).then(([next,me])=>{setStatus(current=>current?{...current,coachAi:next.coachAi}:next);if(userRef.current&&me.user){const updated={...userRef.current,coachAi:me.user.coachAi};userRef.current=updated;setUser(updated);}}).catch(()=>{});}
   function setPreference(key,value){setSettings(current=>({...current,[key]:key==='coordinates'?(value===true||value==='true'):value}));}
   const lastSquares=last?[last.from,last.castle?.kingTo||last.to]:null;
   const candidates=analysis?.lines||[];
@@ -396,7 +405,7 @@ function App() {
     {modal==='import'&&<Modal title="Import a game" onClose={()=>setModal(null)} wide><p className="modal-intro">PGN brings in moves, comments and variations. A study file (.chesslab.json) restores the exact tree, questions and return point.</p><form onSubmit={importPgn}><label className="study-import-format">File format<select aria-label="Import format" value={importFormat} onChange={e=>setImportFormat(e.target.value)}><option value="pgn">Annotated PGN</option><option value="study">Study file (.chesslab.json)</option></select></label><label className="file-import">Choose a .pgn or .chesslab.json file<input type="file" accept=".pgn,.json,text/plain,application/json" onChange={async e=>{const file=e.target.files?.[0];if(file){if(file.size>900000){setError('Choose a file smaller than 900 KB.');return;}try{const text=await file.text();setImportFormat(file.name.toLowerCase().endsWith('.json')?'study':'pgn');setPgn(text);}catch{setError('The file could not be read. Your draft is unchanged.');}}}}/></label><label className="sr-only" htmlFor="pgn-input">{importFormat==='pgn'?'PGN text':'Study JSON'}</label><textarea id="pgn-input" className="pgn-input" value={pgn} onChange={e=>setPgn(e.target.value)} maxLength={900000} placeholder={importFormat==='pgn'?'[Event "My game"]\n\n1. e4 {My idea} e5 (1... c5) *':'Paste the contents of a .chesslab.json study file here'} required/>{error&&<p className="form-error" role="alert">{error}</p>}<button className="button primary full-width" disabled={busy||!pgn.trim()}>{busy?'Importing…':user?'Import & review':'Sign in to import'}<Icon name="arrow"/></button><p className="tiny-note">Imports create a separate saved game. Study files preserve exact metadata; PGN normalizes continued and empty variations and comment braces.</p></form></Modal>}
     {modal==='resign'&&<Modal title="Resign this game?" onClose={()=>setModal(null)}><p className="modal-intro">The game will end. You can still review every move and explore variations.</p><button className="button danger full-width" disabled={busy} onClick={resign}>Resign game</button><button className="button secondary full-width" onClick={()=>setModal(null)}>Keep playing</button></Modal>}
     {promotion&&<Modal title="Choose your promotion" onClose={()=>setPromotion(null)}><p className="modal-intro">Your pawn reached the last rank. Choose a piece.</p><div className="promotion-options">{['q','r','b','n'].map(type=><button key={type} aria-label={`Promote to ${{q:'queen',r:'rook',b:'bishop',n:'knight'}[type]}`} onClick={()=>{const value=promotion.from+promotion.to+type;setPromotion(null);submitMove(value);}}><Piece type={type} color={chess.turn()}/><span>{{q:'Queen',r:'Rook',b:'Bishop',n:'Knight'}[type]}</span></button>)}</div></Modal>}
-    {modal==='settings'&&<Modal title="Settings" wide onClose={()=>setModal(null)}><Settings settings={settings} tab={settingsTab} onTab={setSettingsTab} onChange={setPreference} engines={catalog.engines} local={!serverBackend} onCoachChange={refreshCoach} request={serverBackend?undefined:api} onEngineChange={engineChanged}/>{!serverBackend&&<BackupRestore canRestore={status?.storage==='indexeddb'} settings={settings} onRestored={restored=>{if(restored)localStorage.setItem('chesslab-settings',JSON.stringify(restored));localStorage.removeItem('chesslab-game');window.location.reload();}}/>}</Modal>}
+    {modal==='settings'&&<Modal title="Settings" wide onClose={()=>setModal(null)}><Settings settings={settings} tab={settingsTab} onTab={setSettingsTab} onChange={setPreference} engines={catalog.engines} local={!serverBackend} onCoachChange={refreshCoach} request={serverBackend?undefined:api}/>{!serverBackend&&<BackupRestore canRestore={status?.storage==='indexeddb'} settings={settings} onRestored={restored=>{if(restored)localStorage.setItem('chesslab-settings',JSON.stringify(restored));localStorage.removeItem('chesslab-game');window.location.reload();}}/>}</Modal>}
   </div>;
 }
 createRoot(document.getElementById('root')).render(<App/>);

@@ -36,6 +36,15 @@ function start() {
   return started;
 }
 
+// Listen for successful switches, including a remembered engine starting during boot.
+export function watchLocalEngine(listener, ready = start()) {
+  let disposed = false, unsubscribe;
+  ready.then(({router}) => {
+    if (!disposed) unsubscribe = router.context.engine.subscribe?.(listener);
+  }, () => {}); // The boot requests report storage errors.
+  return () => { disposed = true; unsubscribe?.(); };
+}
+
 export async function localApi(path, body, signal) {
   const {router} = await start();
   return router.request(path, body, signal);

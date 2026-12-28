@@ -34,6 +34,7 @@ export function createSwitchableEngine({
   saved = isSaved, // whether a catalog engine's files are still kept on this device
 } = {}) {
   const entry = id => engines.find(e => e.id === id);
+  const listeners = new Set();
   let active = {id: BUNDLED_ID, engine: createBundled()};
   let next = null; // {id, engine, aborter}: the engine downloading or starting
   let progress = null; // what the loader last reported for `next`: {phase, got, total, fromDevice, checking}
@@ -52,6 +53,7 @@ export function createSwitchableEngine({
     remember(ready.id);
     write(TRYING_KEY, '');
     old.engine.idle().then(() => old.engine.close());
+    for (const listener of listeners) listener();
   }
 
   function dropNext() {
@@ -132,8 +134,9 @@ export function createSwitchableEngine({
 
   return {
     async status() {
-      const status = await active.engine.status();
-      const current = entry(active.id);
+      const {engine, id} = active;
+      const status = await engine.status();
+      const current = entry(id);
       // The catalog's name ("Maia-1 1500") is what the app shows; `version` keeps what the engine itself said.
       return {...status, label: current?.name || status.name, humanLike: Boolean(current?.neural)};
     },
@@ -141,6 +144,10 @@ export function createSwitchableEngine({
     bestMove: input => active.engine.bestMove(input),
     stop() { active.engine.stop(); },
     close() { dropNext(); active.engine.close(); },
+    subscribe(listener) {
+      listeners.add(listener);
+      return () => listeners.delete(listener);
+    },
     // The switching seam, used by /api/engines.
     engines: () => engines.map(e => ({...e})),
     use,

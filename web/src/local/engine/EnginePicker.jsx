@@ -1,4 +1,4 @@
-import React, {useEffect, useRef, useState} from 'react';
+import React, {useEffect, useState} from 'react';
 import {warningLines} from './catalog.js';
 import './engine-picker.css';
 
@@ -18,36 +18,26 @@ export function progressText(switching) {
   return `Starting ${switching.name}…`;
 }
 
-export default function EnginePicker({request, onChange}) {
+export default function EnginePicker({request}) {
   const [data, setData] = useState(null);
   const [error, setError] = useState('');
   const [listOpen, setListOpen] = useState(false);
   const [warning, setWarning] = useState(null); // the heavy engine waiting for its second yes
-  const current = useRef(null);
-  const changed = useRef(onChange);
-  changed.current = onChange;
-
-  function adopt(next) {
-    setData(next);
-    if (current.current && next.current && current.current !== next.current.id) changed.current?.(next.current);
-    current.current = next.current?.id || null;
-  }
-
   // The state is read once, then again every POLL_MS while a download or start is under way.
   useEffect(() => {
     let alive = true, timer = null;
     const read = () => request('/api/engines').then(next => {
       if (!alive) return;
-      adopt(next);
+      setData(next);
       if (next.switching) timer = setTimeout(read, POLL_MS);
     }).catch(err => { if (alive) setError(err.message); });
     read();
     return () => { alive = false; clearTimeout(timer); };
-  }, [request, data?.switching?.id]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [request, data?.switching?.id]);
 
   async function post(path, body) {
     setError('');
-    try { adopt(await request(path, body)); }
+    try { setData(await request(path, body)); }
     catch (err) { setError(err.message); }
   }
 

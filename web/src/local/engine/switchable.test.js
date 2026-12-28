@@ -2,6 +2,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createSwitchableEngine, createCatalogEngine, PICK_KEY, TRYING_KEY} from './switchable.js';
 import {appEngines, warningLines, NOT_HERE, BUNDLED_ID} from './catalog.js';
+import {fixture} from '../testing/fixture.js';
+import {watchLocalEngine} from '../index.js';
+import {withTablebase} from './tablebase.js';
 import {engineById} from '../../../../site/public/assets/engine-catalog.js';
 
 const START = 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1';
@@ -182,3 +185,29 @@ test('an engine that was still starting when the page went away is not started a
   assert.equal(storage.getItem(TRYING_KEY), null, 'cleared once it answers');
   assert.equal(storage.getItem(PICK_KEY), 'sf19-full');
 });
+
+for (const remembered of [false, true]) {
+  test(`the app follows a ${remembered ? 'remembered' : 'manual'} switch without a mounted picker`, async () => {
+    const {engine, made} = setup({storage: memoryStorage(remembered ? {[PICK_KEY]: 'maia1-1500'} : {})});
+    const {router} = fixture({engine: withTablebase(engine, {})});
+    const updates = [];
+    const refresh = async () => {
+      const [catalog, status] = await Promise.all([router.request('/api/bots'), router.request('/api/status')]);
+      updates.push([catalog.engines[0].name, catalog.engines[0].chess960, status.engine.label]);
+    };
+    const unsubscribe = watchLocalEngine(refresh, Promise.resolve({router}));
+    await refresh();
+    if (!remembered) await router.request('/api/engines/use', {id: 'maia1-1500'});
+    made[1].status = async () => ({available: true, name: 'Maia-1', chess960: false});
+    made[1].release();
+    await tick();
+    assert.deepEqual(updates, [
+      ['Stockfish 19 Lite', true, 'Stockfish 19 Lite'],
+      ['Maia-1 1500', false, 'Maia-1 1500'],
+    ]);
+    unsubscribe();
+    await engine.use(BUNDLED_ID);
+    await tick();
+    assert.equal(updates.length, 2);
+  });
+}
