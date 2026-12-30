@@ -1021,6 +1021,7 @@
 "2020-06-16":"r3r1k1/pb1n1p2/1pq4Q/2p5/3P4/2PB2N1/PP3PPP/R5K1 w - - 0 1",
 "2020-06-19":"r5k1/2N2ppp/2Q1p3/3pP3/3P4/q4N1P/5PP1/6K1 b - - 0 1",
 "2020-06-22":"3r2k1/1b3ppp/pp2p3/7n/4P3/P1N1bP2/1P1NBqPP/R1B2Q1K b - - 0 1",
+"2020-06-26":"2r2rk1/6pp/1pNR1pb1/1P2p3/P1n1P3/8/1B3PPP/4R1K1 w - - 0 25",
 "2020-07-04":"3q4/p1p5/3rp3/2N1np1p/QB5k/3P4/5PKP/8 w - - 0 1",
 "2020-07-05":"b3rb1k/8/4pN2/1p2Pq2/2p4p/N1P3pP/1PQ3P1/4RBK1 b - - 1 1",
 "2020-07-06":"1r1r2k1/5ppb/p3p2p/1p1n3P/1B1bBP2/3N2P1/PPP5/2KRR3 b - - 0 1",
@@ -1571,7 +1572,8 @@
 "2026-12-26":"r2qk1nr/pp3pbp/3p2p1/3P4/2PpPPb1/5NP1/PP2B2P/RN1QK2R b KQkq - 1 1",
 "2026-12-27":"r4r1k/1q1pNppp/bp1Q4/p1p1PN2/P1B1n3/1P1R4/5PPP/6K1 w - - 0 1",
 "2026-12-28":"8/8/p1q2rkp/4p3/1P4P1/P1p1PN1P/Q5PK/3r4 w - - 0 1",
-"2026-12-29":"1b1q1r2/pp3bp1/2p1p1p1/P1Nn2k1/1P6/3R4/2P1B1PP/5RK1 w - - 0 16"
+"2026-12-29":"1b1q1r2/pp3bp1/2p1p1p1/P1Nn2k1/1P6/3R4/2P1B1PP/5RK1 w - - 0 16",
+"2026-12-30":"R2r2nr/Q5pp/1pk1Pp2/3p4/3P4/1q2P3/5PPP/1b2KB1R w K - 0 20"
 },
 "names":{
 "2007-05-13":"Just in Time...",
@@ -2594,6 +2596,7 @@
 "2020-06-16":"Queen + Bishop Collisions",
 "2020-06-19":"Active Defense",
 "2020-06-22":"Counteroffer",
+"2020-06-26":"Climbing the Branches",
 "2020-07-04":"Fireworks",
 "2020-07-05":"Cross Pollination",
 "2020-07-06":"Chain Reaction",
@@ -3141,7 +3144,8 @@
 "2026-12-26":"Slow Your Roll",
 "2026-12-27":"I Literally Don\u2019t Care \ud83d\ude0f",
 "2026-12-28":"Long Shadow",
-"2026-12-29":"Spin & Slay"
+"2026-12-29":"Spin & Slay",
+"2026-12-30":"Aman, a Plan, gg! \ud83c\udf89"
 },
 "lichess":{
 "2026-10-28":{
