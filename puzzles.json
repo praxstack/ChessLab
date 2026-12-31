@@ -265,6 +265,7 @@
 "2010-08-23":"4r2k/pp1q4/2pn2pP/3pr1B1/3P1PR1/2P1P3/P1Q1K3/7R w - - 0 1",
 "2010-08-29":"2bqrbk1/r4p2/p2p3p/PppPpP2/4Q2P/1PP3P1/2B1RP2/R5K1 w - - 0 1",
 "2010-09-05":"B4B2/1r3R2/1Nk5/n2N4/4Qq2/KR2n3/8/8 w KQkq - 0 1",
+"2010-09-14":"2R4n/4r1pk/6p1/3Pp1pP/p2bBr2/1p3P2/P3K3/2R5 w - - 0 1",
 "2010-09-15":"8/1r4pk/5n1p/4Bq2/1pQ2P2/P7/1P6/K5R1 w - - 0 1",
 "2010-09-17":"r3r1k1/1bq2ppp/ppp2n2/2b2N2/8/1P4P1/PBQ1PPBP/3R1RK1 w - - 0 1",
 "2010-09-27":"r5k1/5p1p/p1q2p2/1pb4N/8/P1Q2PP1/5P1P/3R2K1 b - - 0 1",
@@ -1842,6 +1843,7 @@
 "2010-08-23":"Priorities In Chess",
 "2010-08-29":"Simple Chess",
 "2010-09-05":"Mate in 1",
+"2010-09-14":"Mating Net",
 "2010-09-15":"Displacing Pieces",
 "2010-09-17":"Breakthrough Moment",
 "2010-09-27":"Exposed",
@@ -3395,6 +3397,10 @@
 "2026-12-30":{
 "id":"0Goww",
 "fen":"5r1k/p5p1/1p5p/2p5/1P4n1/2P5/P4qPP/R3Q1RK b - - 1 1"
+},
+"2026-12-31":{
+"id":"eHjBk",
+"fen":"8/p7/8/1p3pk1/1Pp5/P1P1KP2/8/8 b - - 1 1"
 }
 }
 }
