@@ -14,7 +14,7 @@ Everything here fits the Cloudflare free plan (Workers: 100,000 requests a day; 
 
 ## Deploy (the owner runs this)
 
-Run these from the repository root on your Mac. `npx wrangler` downloads Wrangler the first time.
+Run these from the repository root on any computer, or in a cloud session. `npx wrangler` downloads Wrangler the first time.
 
 1. Install the app's packages (the Worker bundles the shared coach code):
 

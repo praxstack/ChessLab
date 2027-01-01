@@ -1,5 +1,9 @@
 # Project setup
 
+**In the cloud or on any Linux machine:** run `scripts/cloud_setup.sh`, then `export PATH=/opt/node24/bin:$PATH` if it says so. It needs nothing from the owner's Mac. Add `--full` for the engines and endgame tables that the older server tests use; `lc0` has no Linux install here, so the test that plays Chess960 through it fails on Linux. Deploys and the Mac DMG are built by GitHub Actions: see [deploying](../deploy-browser-app.md) and [the Mac app](../../desktop/README.md).
+
+Everything below describes the original setup on the owner's Mac.
+
 For the current web application, use [the application guide](../application.md). It requires Node.js 24 or newer, npm and native Stockfish. The skill links below support agent work and are separate from application installation.
 
 Historical setup snapshot, configured 2026-09-05 using existing local installations. "Mat pack" was interpreted as Matt Pocock's skills. "Unslop stack" uses Pstack Unslop and the separate Clay Unslop fork.
