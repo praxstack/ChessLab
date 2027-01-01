@@ -16,7 +16,11 @@ major=$(node -p 'process.versions.node.split(".")[0]')
 
 missing=()
 for tool in just zstd; do command -v "$tool" >/dev/null || missing+=("$tool"); done
-[ "${1:-}" != --full ] || python3 -c 'import ensurepip' 2>/dev/null || missing+=(python3-venv)
+if [ "${1:-}" = --full ]; then
+  python3 -c 'import sys; sys.exit(sys.version_info < (3, 11))' || { echo "--full needs Python 3.11 or newer." >&2; exit 1; }
+  python3 -c 'import ensurepip' 2>/dev/null || missing+=(python3-venv)
+  for tool in make g++ curl; do command -v "$tool" >/dev/null || missing+=("$tool"); done
+fi
 if [ ${#missing[@]} -gt 0 ]; then
   sudo=; [ "$(id -u)" = 0 ] || sudo=sudo
   $sudo apt-get install -y -q "${missing[@]}" >/dev/null 2>&1 ||
@@ -32,14 +36,20 @@ for dir in . site; do
   echo "$sum" > "$stamp"
 done
 
+# The smoke test needs a browser. Claude's cloud machines already have one.
+node -e "
+  let p; try { p = require('/opt/node22/lib/node_modules/playwright') } catch { p = require('playwright') }
+  p.chromium.launch().then(b => b.close())" 2>/dev/null || npx playwright install --with-deps chromium
+
 if [ "${1:-}" = --full ]; then
+  engines="${CHESSLAB_ENGINES_DIR:-data/engines}"
   for engine in stockfish19 stockfish18 stockfish18-lite stockfish16; do
-    grep -qs "\"$engine\":" data/engines/manifest.json || python3 scripts/install_engines.py "$engine"
+    grep -qs "\"$engine\":" "$engines/manifest.json" || python3 scripts/install_engines.py "$engine"
   done
   python3 -m venv data/explorer/.venv
   data/explorer/.venv/bin/python -m pip install -q --disable-pip-version-check chess==1.11.2
   python3 scripts/download_tablebases.py
-  echo "For the server tests: export STOCKFISH_PATH=$PWD/data/engines/stockfish19/stockfish"
+  echo "For the server tests: export STOCKFISH_PATH=$(realpath "$engines")/stockfish19/stockfish"
 fi
 
 echo "Ready. Node $(node -v)."

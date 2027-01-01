@@ -12,7 +12,7 @@ It goes to its own Pages project called `askthemove-app`, at **https://askthemov
 Nothing here needs your own computer. The `Deploy web` workflow builds and uploads from GitHub's machines:
 
 - **On every merge to main** that changes the app or the site, after its checks pass.
-- **By hand, from any device:** open [Deploy web](https://github.com/praxstack/ChessLab/actions/workflows/deploy-web.yml), choose **Run workflow**, pick `both`, `app` or `site`.
+- **By hand, from any device:** open [Deploy web](https://github.com/praxstack/ChessLab/actions/workflows/deploy-web.yml), choose **Run workflow**. It always deploys both the app and the site.
 
 It needs a one-time setup, which also works from a phone:
 

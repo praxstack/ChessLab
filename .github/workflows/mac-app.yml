@@ -39,7 +39,8 @@ jobs:
           hdiutil verify AskTheMove-*.dmg
           hdiutil attach AskTheMove-*.dmg -nobrowse -mountpoint /tmp/atm
           lipo -archs /tmp/atm/AskTheMove.app/Contents/MacOS/AskTheMove | tee archs.txt
-          grep -q x86_64 archs.txt && grep -q arm64 archs.txt
+          grep -q x86_64 archs.txt
+          grep -q arm64 archs.txt
           codesign --verify --deep /tmp/atm/AskTheMove.app
           hdiutil detach /tmp/atm
       - uses: actions/upload-artifact@v4
