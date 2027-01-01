@@ -32,6 +32,10 @@ jobs:
         run: npm ci --no-audit --no-fund && npm run build:app
       - name: Package the DMG
         working-directory: desktop
+        env:
+          # electron-builder skips signing on pull requests, and an unsigned app won't open on Apple chips.
+          # Safe here: the signature is ad-hoc ("identity": "-"), so there is no certificate to leak.
+          CSC_FOR_PULL_REQUEST: 'true'
         run: npm ci --no-audit --no-fund && npm test && npm run dist:mac
       - name: Check it opens and runs on both chips
         working-directory: desktop/release
