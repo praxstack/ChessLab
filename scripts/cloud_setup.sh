@@ -16,6 +16,7 @@ major=$(node -p 'process.versions.node.split(".")[0]')
 
 missing=()
 for tool in just zstd; do command -v "$tool" >/dev/null || missing+=("$tool"); done
+[ "${1:-}" != --full ] || python3 -c 'import ensurepip' 2>/dev/null || missing+=(python3-venv)
 if [ ${#missing[@]} -gt 0 ]; then
   sudo=; [ "$(id -u)" = 0 ] || sudo=sudo
   $sudo apt-get install -y -q "${missing[@]}" >/dev/null 2>&1 ||
@@ -35,8 +36,8 @@ if [ "${1:-}" = --full ]; then
   for engine in stockfish19 stockfish18 stockfish18-lite stockfish16; do
     grep -qs "\"$engine\":" data/engines/manifest.json || python3 scripts/install_engines.py "$engine"
   done
-  [ -x data/explorer/.venv/bin/python ] || uv venv -q data/explorer/.venv
-  uv pip install -q --python data/explorer/.venv/bin/python chess==1.11.2
+  python3 -m venv data/explorer/.venv
+  data/explorer/.venv/bin/python -m pip install -q --disable-pip-version-check chess==1.11.2
   python3 scripts/download_tablebases.py
   echo "For the server tests: export STOCKFISH_PATH=$PWD/data/engines/stockfish19/stockfish"
 fi
