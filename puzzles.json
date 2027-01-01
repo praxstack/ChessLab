@@ -853,6 +853,7 @@
 "2018-03-19":"r1brqbk1/1p1p1p1p/5Qp1/2n5/p1BN4/2P1PN2/PP3PPP/R3K2R w KQq - 0 1",
 "2018-03-23":"2q5/2B5/1ppQRbk1/p2p1r2/P4p1p/7P/1PP3P1/6K1 w - - 0 1",
 "2018-03-27":"2rk3r/pQp3pp/8/5p2/1B6/3qP3/P5PP/4R1K1 w k - 0 1",
+"2018-04-06":"r1bR1r1k/pp4b1/1q2pNpp/n7/6PQ/2P2N2/PP2B3/2K4R w Kq - 0 1",
 "2018-04-10":"r5k1/1nqB1pp1/7p/8/2PB1P2/2Q3P1/4RK1P/r7 w - - 0 1",
 "2018-04-14":"8/8/4p3/R2p1p2/2bP1P2/2k1K3/1pp5/2B5 w - - 0 1",
 "2018-04-17":"8/p5p1/7p/6k1/6P1/3R2KP/Pr6/8 w - - 0 1",
@@ -2433,6 +2434,7 @@
 "2018-03-19":"Overpressed Defense",
 "2018-03-23":"Nijboer - Bosboom, Corus B 2001",
 "2018-03-27":"Morphy - NN, 1866",
+"2018-04-06":"5334 Problems, Combinations and Mates (Polgar)",
 "2018-04-10":"Hidden  Threats",
 "2018-04-14":"Evgeny Libek, 2007",
 "2018-04-17":"One Powerful Move",
@@ -3405,6 +3407,10 @@
 "2026-12-31":{
 "id":"eHjBk",
 "fen":"8/p7/8/1p3pk1/1Pp5/P1P1KP2/8/8 b - - 1 1"
+},
+"2027-01-01":{
+"id":"XNDYY",
+"fen":"8/p2Q1pp1/1p2p2p/4q3/2k5/P6P/KPP5/8 w - - 1 1"
 }
 }
 }
