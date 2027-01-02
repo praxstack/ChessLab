@@ -1,0 +1,75 @@
+name: Mac app
+
+# Builds the Mac download (DMG) on a Mac that GitHub provides, so no one's own Mac is needed.
+# - A pull request that touches desktop/ builds it and keeps the file for 7 days under "Artifacts".
+# - The "Run workflow" button does the same, and with "release" ticked it also makes a DRAFT release
+#   v<version from desktop/package.json>. Publish the draft from the Releases page when it looks right.
+on:
+  pull_request:
+    paths: ['desktop/**', .github/workflows/mac-app.yml]
+  workflow_dispatch:
+    inputs:
+      release:
+        description: Also make a draft release
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  dmg:
+    runs-on: macos-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Build the app
+        env:
+          VITE_COACH_URL: ${{ vars.VITE_COACH_URL }}
+        run: npm ci --no-audit --no-fund && npm run build:app
+      - name: Package the DMG
+        working-directory: desktop
+        env:
+          # electron-builder skips signing on pull requests, and an unsigned app won't open on Apple chips.
+          # Safe here: the signature is ad-hoc ("identity": "-"), so there is no certificate to leak.
+          CSC_FOR_PULL_REQUEST: 'true'
+        run: npm ci --no-audit --no-fund && npm test && npm run dist:mac
+      - name: Check it opens and runs on both chips
+        working-directory: desktop/release
+        run: |
+          hdiutil verify AskTheMove-*.dmg
+          hdiutil attach AskTheMove-*.dmg -nobrowse -mountpoint /tmp/atm
+          lipo -archs /tmp/atm/AskTheMove.app/Contents/MacOS/AskTheMove | tee archs.txt
+          grep -q x86_64 archs.txt
+          grep -q arm64 archs.txt
+          codesign --verify --deep /tmp/atm/AskTheMove.app
+          hdiutil detach /tmp/atm
+      - uses: actions/upload-artifact@v4
+        with:
+          name: AskTheMove-dmg
+          path: desktop/release/AskTheMove-*.dmg
+          retention-days: 7
+          if-no-files-found: error
+
+  release:
+    needs: dmg
+    if: inputs.release && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: AskTheMove-dmg
+      - name: Draft the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        # Stops if this version already has a release: raise "version" in desktop/package.json first.
+        run: |
+          tag="v$(jq -r .version desktop/package.json)"
+          if gh release view "$tag" >/dev/null 2>&1; then echo "::error::$tag already has a release. Raise the version in desktop/package.json."; exit 1; fi
+          gh release create "$tag" AskTheMove-*.dmg --draft --prerelease --target "$GITHUB_SHA" --title "AskTheMove for Mac ${tag#v}" --generate-notes

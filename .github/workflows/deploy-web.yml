@@ -1,0 +1,94 @@
+name: Deploy web
+
+# Puts the browser app (askthemove-app.pages.dev) and the site (askthemove.online, with /puzzleanalyzr
+# and /betapp) live from GitHub's own machines, so no one's computer is involved.
+# - A pull request only runs the checks. It never sees the secrets.
+# - A merge to main runs the checks, then deploys.
+# - The "Run workflow" button on the Actions page deploys main by hand, from any device.
+# Needs two repository secrets: CLOUDFLARE_API_TOKEN (Account > Cloudflare Pages > Edit, nothing else)
+# and CLOUDFLARE_ACCOUNT_ID. Until they exist, merges run the checks and skip the deploy.
+# Optional repository variable: VITE_COACH_URL. See docs/deploy-browser-app.md.
+on:
+  pull_request:
+    paths: &paths
+      - 'web/**'
+      - 'shared/**'
+      - 'site/**'
+      - 'deploy/coach-worker/**'
+      - 'scripts/*.mjs'
+      - vite.config.mjs
+      - package.json
+      - package-lock.json
+      - .github/workflows/deploy-web.yml
+  push:
+    branches: [main]
+    paths: *paths
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# A newer live run replaces one that is still waiting. That is safe because every run deploys everything.
+concurrency:
+  group: deploy-web-${{ github.event_name == 'pull_request' && github.ref || 'live' }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci --no-audit --no-fund
+      - run: npm --prefix site ci --no-audit --no-fund
+      - run: npm run test:app
+      - run: npm --prefix site test
+      - run: npm --prefix site run build:check
+      - run: npx playwright install --with-deps chromium
+      - name: Play a game in the built app
+        run: npm run smoke:app
+
+  deploy:
+    needs: check
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      VITE_COACH_URL: ${{ vars.VITE_COACH_URL }}
+    steps:
+      - name: Look for the Cloudflare secrets
+        id: secrets
+        run: |
+          if [ -n "$CLOUDFLARE_API_TOKEN" ] && [ -n "$CLOUDFLARE_ACCOUNT_ID" ]; then echo "ready=true" >> "$GITHUB_OUTPUT"; exit 0; fi
+          message="Not deployed: add the CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID repository secrets (docs/deploy-browser-app.md)."
+          if [ "$GITHUB_EVENT_NAME" = workflow_dispatch ]; then echo "::error::$message"; exit 1; fi
+          echo "::warning::$message"
+      - if: steps.secrets.outputs.ready
+        uses: actions/checkout@v4
+      - if: steps.secrets.outputs.ready
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - if: steps.secrets.outputs.ready
+        run: npm ci --no-audit --no-fund && npm --prefix site ci --no-audit --no-fund
+      - name: App
+        if: steps.secrets.outputs.ready
+        run: npm run deploy:app
+      - name: Site
+        if: steps.secrets.outputs.ready
+        run: npm --prefix site run deploy
+      - name: Check the live pages
+        if: steps.secrets.outputs.ready
+        run: |
+          check() { curl -fsSL --retry 5 --retry-all-errors --max-time 20 -o /dev/null -w '%{http_code} %{url_effective}\n' "$1"; }
+          check https://askthemove-app.pages.dev/
+          # The live page must name the script this run just built.
+          script=$(grep -o 'assets/index-[^"]*\.js' web/dist-app/index.html | head -1)
+          for i in $(seq 1 12); do curl -fsS https://askthemove-app.pages.dev/ | grep -qF "$script" && break; [ "$i" = 12 ] && { echo "::error::The live app is not the new build."; exit 1; }; sleep 5; done
+          check https://askthemove.online/
+          check https://askthemove.online/puzzleanalyzr

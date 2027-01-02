@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
 """Install local opponent engines, or expose the official Maia2 model through UCI.
 
-Usage: python3 scripts/install_engines.py [stockfish18 stockfish18-lite stockfish16 lc0 maia]
+Usage: python3 scripts/install_engines.py [stockfish19 stockfish18 stockfish18-lite stockfish16 lc0 maia]
        python3 scripts/install_engines.py --verify
 Runtime files, upstream licenses, hashes and smoke receipts stay in ignored data/engines.
-Requires Python 3.11+, Apple Silicon macOS, uv, Homebrew and Xcode command-line tools.
+On Apple Silicon macOS it also needs uv, Homebrew and Xcode command-line tools; Stockfish 19 comes
+from Homebrew there. On Linux (x86-64 with AVX2, such as a cloud session) it needs g++, make and curl,
+installs the four Stockfish versions, and leaves out lc0 and maia. Requires Python 3.11+.
 """
 import contextlib
 import hashlib
@@ -29,9 +31,15 @@ DOWNLOAD_HASHES = {
     "stockfish-18-lite.js": "f79e667c9d56ee768aca35e8343f91548ceef6a732f67cd82f267cf9eab7f665",
     "stockfish-18-lite.wasm": "d50136919dcd90e75eb8df78b255d47d618962b670028b38961343f6eb409174",
     "stockfish18.tar": "4d77c4aa3ad9bd1ea8111f2ac5a4620fe7ebf998d6893bf828d49ccd579c8cb0",
+    "stockfish18-linux.tar": "536c0c2c0cf06450df0bfb5e876ef0d3119950703a8f143627f990c7b5417964",
+    "stockfish19-source.tar.gz": "519b653d0d1ffb96531d982ccbe5c6a19425e8388e0e3c2f70f34b424ab32d76",
     "stockfish16-source.tar.gz": "a1600ebdaf4e324ba3e10cec2e0c9a810dc64c6f0db5cc955b2fd5e1eefa1cc6",
     "weights.pb.gz": "bc27a6cae8ad36f2b9a80a6ad9dabb0d6fda25b1e7f481a79bc359e14f563406",
 }
+
+
+LINUX = platform.system() == "Linux" and platform.machine() == "x86_64"
+MAC = platform.system() == "Darwin" and platform.machine() == "arm64"
 
 
 def run(*command, **kwargs):
@@ -84,16 +92,18 @@ def record(engine_id, version, sources, files, **extra):
 def stockfish(version):
     dest = DATA / f"stockfish{version}"
     if version == 18:
-        url = "https://github.com/official-stockfish/Stockfish/releases/download/sf_18/stockfish-macos-m1-apple-silicon.tar"
-        archive = download(url, DATA / "downloads" / "stockfish18.tar")
+        asset = "stockfish-ubuntu-x86-64-avx2" if LINUX else "stockfish-macos-m1-apple-silicon"
+        url = f"https://github.com/official-stockfish/Stockfish/releases/download/sf_18/{asset}.tar"
+        archive = download(url, DATA / "downloads" / ("stockfish18-linux.tar" if LINUX else "stockfish18.tar"))
         extract(archive, dest / "upstream")
-        binary = next((dest / "upstream").rglob("stockfish-macos-m1-apple-silicon"))
+        binary = next((dest / "upstream").rglob(asset))
     else:
-        url = "https://github.com/official-stockfish/Stockfish/archive/refs/tags/sf_16.tar.gz"
-        archive = download(url, DATA / "downloads" / "stockfish16-source.tar.gz")
+        url = f"https://github.com/official-stockfish/Stockfish/archive/refs/tags/sf_{version}.tar.gz"
+        archive = download(url, DATA / "downloads" / f"stockfish{version}-source.tar.gz")
         extract(archive, dest / "upstream")
-        source = dest / "upstream" / "Stockfish-sf_16" / "src"
-        run("make", "-j4", "build", "ARCH=apple-silicon", "COMP=clang", cwd=source)
+        source = dest / "upstream" / f"Stockfish-sf_{version}" / "src"
+        target = ["ARCH=x86-64-avx2", "COMP=gcc"] if LINUX else ["ARCH=apple-silicon", "COMP=clang"]
+        run("make", "-j4", "build", *target, cwd=source)
         binary = source / "stockfish"
     dest.mkdir(parents=True, exist_ok=True)
     shutil.copy2(binary, dest / "stockfish")
@@ -241,13 +251,14 @@ if __name__ == "__main__":
     elif sys.argv[1:] == ["--verify"]:
         verify()
     else:
-        if platform.system() != "Darwin" or platform.machine() != "arm64":
-            raise SystemExit("This pinned installer targets Apple Silicon macOS.")
-        actions = {"stockfish18": lambda: stockfish(18), "stockfish18-lite": stockfish_lite, "stockfish16": lambda: stockfish(16), "lc0": lc0, "maia": maia}
+        if not (MAC or LINUX):
+            raise SystemExit("This pinned installer targets Apple Silicon macOS and x86-64 Linux.")
+        actions = {"stockfish18": lambda: stockfish(18), "stockfish18-lite": stockfish_lite, "stockfish16": lambda: stockfish(16)}
+        actions |= {"stockfish19": lambda: stockfish(19)} if LINUX else {"lc0": lc0, "maia": maia}
         selected = sys.argv[1:] or list(actions)
         if any(name not in actions for name in selected):
             raise SystemExit(f"Choose from: {', '.join(actions)}")
         for name in selected:
             actions[name]()
-        if not sys.argv[1:]:
+        if not sys.argv[1:] and MAC:
             verify()

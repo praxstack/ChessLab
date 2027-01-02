@@ -5,10 +5,16 @@ built files from an `app://askthemove` origin, so IndexedDB, the Stockfish Web W
 work exactly as on the web, with the same content-security policy (`web/dist-app/headers.json`).
 Games and settings stay in the app's own storage on the Mac. Web links open in the default browser.
 
-## Build the DMG (on a Mac)
+## Build the DMG on GitHub (no Mac needed)
+
+Open [Mac app](https://github.com/praxstack/ChessLab/actions/workflows/mac-app.yml) and choose **Run workflow**. GitHub builds the DMG
+on its own Mac and keeps it under **Artifacts** for 7 days. Tick **release** to also get a draft release for the version in
+`desktop/package.json`; publish it from the Releases page. Raise the version first if that one is already released.
+
+## Build the DMG on your own Mac
 
 ```sh
-cd ~/Developer/ChessLab
+# from the repository folder
 npm ci && npm run build:app
 cd desktop
 npm ci

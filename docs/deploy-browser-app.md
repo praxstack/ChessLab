@@ -7,15 +7,32 @@ It goes to its own Pages project called `askthemove-app`, at **https://askthemov
 > **app.askthemove.online stays on the "board is resting" page until launch.**
 > Do not add `app.askthemove.online` (or any askthemove.online address) under **Custom domains** in the `askthemove-app` project. Do not change or delete the `askthemove-resting` Worker or its route. Deploying the browser app never touches either one. Pointing the real address at this project is a separate step for launch day, after you decide the app is ready.
 
+## Deploy from GitHub (the normal way)
+
+Nothing here needs your own computer. The `Deploy web` workflow builds and uploads from GitHub's machines:
+
+- **On every merge to main** that changes the app or the site, after its checks pass.
+- **By hand, from any device:** open [Deploy web](https://github.com/praxstack/ChessLab/actions/workflows/deploy-web.yml), choose **Run workflow**. It always deploys both the app and the site.
+
+It needs a one-time setup, which also works from a phone:
+
+1. In Cloudflare, open [API Tokens](https://dash.cloudflare.com/profile/api-tokens) and choose **Create Token**, then **Create Custom Token**. Give it one permission: **Account**, **Cloudflare Pages**, **Edit**. Create it and copy the token.
+2. In GitHub, open [the repository's Actions secrets](https://github.com/praxstack/ChessLab/settings/secrets/actions) and add `CLOUDFLARE_API_TOKEN` with that token.
+3. Add a second secret, `CLOUDFLARE_ACCOUNT_ID`. It is the long code in the address bar when your Cloudflare dashboard is open: `dash.cloudflare.com/<this part>`.
+
+Without the secrets, a merge runs the checks and skips the deploy with a warning. To use the invite-code coach, also add a repository **variable** named `VITE_COACH_URL` (see below).
+
+The rest of this page is the manual way, from any computer with this repository and a Cloudflare sign-in.
+
 ## What you need
 
 - The Cloudflare account you already use for askthemove.online, on the free plan.
-- This repository on your Mac with `npm install` done.
+- A computer with this repository and `npm install` done. It does not have to be a Mac.
 - Wrangler, Cloudflare's command-line tool. You don't install it: the commands below fetch version 4.136.3 with `npx`, the same version the resting page uses.
 
 ## One-time setup
 
-1. Sign in to Cloudflare, if this Mac isn't signed in yet. A browser window opens; approve it.
+1. Sign in to Cloudflare, if this computer isn't signed in yet. A browser window opens; approve it.
 
    ```sh
    npx wrangler@4.136.3 login
@@ -27,7 +44,7 @@ It goes to its own Pages project called `askthemove-app`, at **https://askthemov
    npx wrangler@4.136.3 pages project create askthemove-app --production-branch main
    ```
 
-   Don't connect a Git repository to it. The app is built on your Mac and uploaded from there.
+   Don't connect a Git repository to it. The app is built by the workflow above, or on your computer, and uploaded from there.
 
 ## Deploy
 
@@ -64,7 +81,7 @@ It prints "Browser app smoke passed" when everything works.
 
 ## The coach Worker address (VITE_COACH_URL)
 
-The invite-code coach runs in a small Cloudflare Worker with its own address. The app learns that address when it is built, so set it on your Mac, not in the Cloudflare dashboard. (Pages "environment variables" only reach builds that Cloudflare runs, and this project has none.)
+The invite-code coach runs in a small Cloudflare Worker with its own address. The app learns that address when it is built, so set it where the app is built, not in the Cloudflare dashboard. For deploys from GitHub that is the repository variable `VITE_COACH_URL`. (Pages "environment variables" only reach builds that Cloudflare runs, and this project has none.)
 
 Either put it in front of the deploy command each time:
 
