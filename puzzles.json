@@ -518,6 +518,7 @@
 "2014-03-10":"8/6p1/2p3qp/k1p5/p1Pp3P/P2P2P1/5PK1/1Q6 w - - 0 1",
 "2014-03-12":"r1b2r1k/pp1n2b1/4B1pp/2ppP1N1/3P4/2P4Q/Pq3PP1/RN2K2R w KQ - 0 1",
 "2014-03-21":"r6k/p4Qpp/1p6/8/3Ppn2/B1P5/PPq1B1PP/5R1K w - - 0 1",
+"2014-03-25":"rnbq1r2/pp2kpQp/3p4/1B6/3Np3/B1b5/P1P2PPP/1R1K3R w - - 0 1",
 "2014-03-28":"r1bb1r1k/p4ppp/2p2n1N/7Q/2p5/2B2N2/qPP2PPP/2KR3R w - - 0 1",
 "2014-03-30":"8/p7/7p/PPk3p1/8/5B2/5K2/1b6 w - - 0 1",
 "2014-04-02":"3r1rk1/2qbbppp/p1n1p3/1p6/8/P1PBQN2/1P1N3P/1K1R2R1 w - - 0 1",
@@ -2100,6 +2101,7 @@
 "2014-03-10":"A Quick End",
 "2014-03-12":"Forcing The Way Through",
 "2014-03-21":"Too Much To Handle",
+"2014-03-25":"Mate in 2",
 "2014-03-28":"Tal - Smyslov, Bled 1959",
 "2014-03-30":"Endgame Fundamentals",
 "2014-04-02":"Mate in 5",
@@ -3413,6 +3415,10 @@
 "2027-01-01":{
 "id":"XNDYY",
 "fen":"8/p2Q1pp1/1p2p2p/4q3/2k5/P6P/KPP5/8 w - - 1 1"
+},
+"2027-01-02":{
+"id":"7xTqf",
+"fen":"r4rk1/1b3pbp/pq2p1pQ/1p1n4/3N4/PP2P3/RB3PPP/1B1R2K1 w - - 1 1"
 }
 }
 }
